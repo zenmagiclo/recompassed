@@ -328,7 +328,7 @@ input[type=password]:focus,input[type=number]:focus{outline:3px solid var(--cyan
 /* ---- main menu ---- */
 .menu{position:relative;overflow:hidden;margin-top:8px;padding:30px 28px;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--line2),6px 6px 0 rgba(0,0,0,.4);background:linear-gradient(180deg,#1b4b92 0,#2c68b4 38%,#143a78 38.5%,#0c2a58 70%,#081a3a 100%)}
 .menu .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.menu-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:30px;align-items:center}
+.menu-in{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;align-items:start}
 .menu-title{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .menu-title .pill{margin-bottom:4px}
 .menu-title .tag{margin-top:14px}
@@ -524,6 +524,17 @@ button:focus-visible,.cell:focus-visible,.heart:focus-visible,.card:focus-visibl
 .b-season{color:#ffd36b;background:rgba(255,211,107,.12)}
 
 .b-club{color:#7fe0d0;background:rgba(127,224,208,.1)}
+
+.mgroup{margin-bottom:18px}.mgroup:last-of-type{margin-bottom:10px}
+.mhead{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan,#46dcf0);margin:0 0 8px 2px;display:flex;align-items:center;gap:8px}
+.mhead::after{content:"";flex:1;height:2px;background:var(--line2,#27407a);opacity:.7}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.mgrid .mbtn{min-height:58px;padding-right:30px}.mgrid .mbtn .mtx span{font-size:14px;line-height:1.25}
+.mgrid .mbtn.wide{grid-column:1/-1}
+.sect{font-family:inherit;text-shadow:none;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan,#46dcf0);margin:28px 2px 0;display:flex;align-items:center;gap:10px}
+.sect::after{content:"";flex:1;height:2px;background:var(--line2,#27407a);opacity:.7}
+.sect+.grid2{margin-top:12px}
+.qrow{display:flex;align-items:center;gap:10px;margin-top:8px}.qrow .qbar{flex:1;height:8px;background:var(--bg2);border:2px solid var(--ink)}.qrow .qbar i{display:block;height:100%;background:var(--cyan,#46dcf0)}
 </style>
 <div id="bar"></div><main id="stage" class="wrap"></main><div id="modal" hidden></div><div id="toast" role="status" aria-live="polite"></div>
 <script>window.RECO_SB={url:'https://mhgimcfxyfusrwuurrhd.supabase.co',key:'sb_publishable_RKlES1D5HkY-2nQQyBbUMA_TUwi0Bta'};
@@ -812,7 +823,62 @@ const RULES = {
   peace: { k: 'P', n: 'Peace treaty', d: 'No invasions or Army Gambits during the first 3 rounds.' },
   chaos: { k: 'C', n: 'Chaos mode', d: 'A random event shakes things up at the start of every round.' },
   heart: { k: 'H', n: 'Heart rush', d: 'The Heart holds double the loot.' },
+  events: { k: 'E', n: 'Scheduled events', d: 'Every 3rd round a big event hits, announced one round ahead.' },
+  ripen: { k: 'G', n: 'Ripening squares', d: 'Empty squares grow richer every round, so waiting can pay off.' },
+  goals: { k: 'O', n: 'Match goals', d: 'Three public goals are worth bonus points.' },
+  upkeep: { k: 'U', n: 'Land upkeep', d: 'Every 4 rounds each player pays 1 bronze for every 3 squares held.' },
+  bounty: { k: 'B', n: 'Bounty on the leader', d: 'Capture a square from a player who leads by 2 or more squares and win a gold.' },
+  catchup: { k: 'K', n: 'Comeback bonus', d: 'The smallest territory gets a silver each round while 3 or more squares behind the leader.' },
 };
+/* The territory leader, only when strictly ahead by 2 or more squares; used by the bounty rule. */
+function bountyLeader(s) {
+  const t = s.players.map((p, i) => p.out ? -1 : territory(s, i)), top = Math.max(...t), second = Math.max(-1, ...t.filter(x => x !== top));
+  return t.indexOf(top) === t.lastIndexOf(top) && top - Math.max(0, second) >= 2 ? t.indexOf(top) : -1;
+}
+/* Scheduled events: announced one round ahead (s.omen) and applied when that round begins. */
+const EVENTS = {
+  goldrush: { n: 'Gold rush', d: 'Gold appears on several empty squares.' },
+  surge: { n: 'Heart surge', d: 'The Heart gains 2 gold and a silver.' },
+  harvest: { n: 'Harvest', d: 'Every player finds a mineral.' },
+  toll: { n: 'Toll', d: 'Anyone holding 4 or more squares pays a bronze.' },
+};
+/* Match goals: first-to goals pay out once; end goals are decided when the match finishes. */
+const GOALS = {
+  land: { n: 'Biggest territory', d: 'Hold the most squares when the match ends.', pts: 8, end: true },
+  six: { n: 'Land grab', d: 'Be first to hold {N} squares.', pts: 6 },
+  cap: { n: 'First blood', d: 'Be first to capture a square from an opponent.', pts: 5 },
+  heart: { n: 'Heart holder', d: 'Hold the Heart when the match ends.', pts: 6, end: true },
+  forge: { n: 'Master smith', d: 'Be first to forge a card.', pts: 5 },
+};
+const goalTarget = s => Math.round(s.N * s.N / 6);
+function goalHit(s, id, seat) {
+  const g = (s.goals || []).find(x => x.id === id); if (!g || g.by !== undefined || GOALS[id].end) return;
+  g.by = seat; s.players[seat].bonus = (s.players[seat].bonus || 0) + g.pts; log(s, seat, `${s.players[seat].name} completes the goal "${GOALS[id].n}" for ${g.pts} bonus points.`);
+}
+function ripen(s) {
+  const empty = []; s.cells.forEach((c, i) => { if (c.o === -1 && !c.ht && c.hm === undefined) empty.push(i); });
+  const k = Math.min(empty.length, s.N <= 6 ? 3 : s.N <= 8 ? 4 : 6);
+  for (let n = 0; n < k; n++) { const j = Math.floor(rng() * empty.length), i = empty.splice(j, 1)[0], r = rng(); addTo(s.cells[i].l, r < 0.6 ? 'bronze' : r < 0.9 ? 'silver' : 'gold'); }
+  if (k) log(s, -1, 'Ripening: some empty squares grew richer.');
+}
+function applyEvent(s, id) {
+  const live = s.players.map((p, i) => i).filter(i => !s.players[i].out);
+  if (id === 'goldrush') { const empty = []; s.cells.forEach((c, i) => { if (c.o === -1 && !c.ht && c.hm === undefined) empty.push(i); }); const k = Math.min(empty.length, s.N <= 6 ? 3 : s.N <= 8 ? 4 : 6); for (let n = 0; n < k; n++) { const j = Math.floor(rng() * empty.length); addTo(s.cells[empty.splice(j, 1)[0]].l, 'gold'); } }
+  else if (id === 'surge') { addTo(s.heartLoot, 'gold', 2); addTo(s.heartLoot, 'silver'); }
+  else if (id === 'harvest') live.forEach(i => addTo(s.players[i].deck, TRADEABLE[Math.floor(rng() * 3)]));
+  else if (id === 'toll') live.forEach(i => { if (territory(s, i) >= 4 && (s.players[i].deck.bronze || 0) > 0) takeFrom(s.players[i].deck, 'bronze'); });
+  log(s, -1, 'Event: ' + EVENTS[id].n + '. ' + EVENTS[id].d);
+}
+function roundStart(s) {
+  const R = s.settings.rules || [], r = s.turn.round;
+  if (R.includes('upkeep') && r > 1 && (r - 1) % 4 === 0) { const paid = []; s.players.forEach((p, i) => { if (p.out) return; const due = Math.floor(territory(s, i) / 3), pay = Math.min(due, p.deck.bronze || 0); if (pay) { takeFrom(p.deck, 'bronze', pay); paid.push(p.name + ' ' + pay); } }); log(s, -1, 'Upkeep: ' + (paid.length ? paid.join(', ') + ' bronze paid for land.' : 'nobody had a bronze to pay.')); }
+  if (R.includes('catchup') && r > 1) { const live = s.players.map((p, i) => i).filter(i => !s.players[i].out), t = live.map(i => territory(s, i)), top = Math.max(...t), low = Math.min(...t); if (top - low >= 3) { const i = live[t.indexOf(low)]; addTo(s.players[i].deck, 'silver'); log(s, i, 'Comeback: ' + s.players[i].name + ' is behind and receives a silver.'); } }
+  if (R.includes('ripen') && r >= 2) ripen(s);
+  if (R.includes('events')) {
+    if (s.omen && s.omen.r === r) { applyEvent(s, s.omen.id); s.omen = null; }
+    if ((r + 1) % 3 === 0) { const ids = Object.keys(EVENTS), id = ids[Math.floor(rng() * ids.length)]; s.omen = { r: r + 1, id }; log(s, -1, 'Next round: ' + EVENTS[id].n + '. ' + EVENTS[id].d); }
+  }
+}
 const ruleList = x => Object.keys(RULES).filter(k => (x || []).includes(k));
 const ruleCode = x => 'HOUSE-' + ruleList(x).map(k => RULES[k].k).join('');
 const parseRuleCode = t => { const m = /^\s*HOUSE-?([A-Z]*)\s*$/i.exec(String(t || '')); if (!m) return null; const L = m[1].toUpperCase(); return Object.keys(RULES).filter(k => L.includes(RULES[k].k)); };
@@ -900,6 +966,7 @@ function createGame(o) {
   };
   const R0 = s.settings.rules || [];
   if (R0.includes('rich')) s.players.forEach(p => { for (const k in p.deck) p.deck[k] *= 2; });
+  if (R0.includes('goals')) { const ids = Object.keys(GOALS); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } s.goals = ids.slice(0, 3).map(id => ({ id, pts: GOALS[id].pts })); }
   if (R0.includes('heart')) for (const k in s.heartLoot) s.heartLoot[k] *= 2;
   log(s, -1, 'The game begins. ' + s.players[0].name + ' goes first.' + (R0.length ? ' House rules: ' + R0.map(k => RULES[k].n).join(', ') + '.' : ''));
   INITS.set(s.seed, clone(s)); if (INITS.size > 30) INITS.delete(INITS.keys().next().value);
@@ -936,11 +1003,13 @@ function attackable(s, seat, wantHeart, onlyFrom) {
   return [...out];
 }
 function takeCell(s, idx, seat, how) {
-  const c = s.cells[idx]; let loot;
+  const c = s.cells[idx]; let loot; const prev = c.o, bl = (s.settings.rules || []).includes('bounty') && prev >= 0 ? bountyLeader(s) : -1;
   if (c.ht) { heartCells(s.N).forEach(i => { s.cells[i].o = seat; }); loot = s.heartLoot; }
   else { c.o = seat; loot = c.l; }
   mergeInto(s.players[seat].deck, loot);
   log(s, seat, `${nm(s, seat)} ${how || 'claims'} ${c.ht ? 'the Heart' : 'a square'} and collects ${lootText(loot)}.`);
+  if (bl >= 0 && prev === bl && !friend(s, prev, seat)) { addTo(s.players[seat].deck, 'gold'); log(s, seat, `Bounty: ${s.players[seat].name} collects a gold for hitting the leader.`); }
+  if (s.goals) { if (prev >= 0 && !friend(s, prev, seat)) goalHit(s, 'cap', seat); if (territory(s, seat) >= goalTarget(s)) goalHit(s, 'six', seat); }
 }
 function resolveSurround(s, seat) {
   let changed = true, guard = 0;
@@ -986,7 +1055,11 @@ function autoPay(deck, cost) {
 /* ---------- turn flow ---------- */
 function finish(s) {
   const active = s.players.map((p, i) => i);
-  const T = !!s.settings.teams, rows = active.map(i => ({ seat: i, score: treasure(s.players[i].deck), land: territory(s, i), out: s.players[i].out }));
+  if (s.goals) {
+    const lands = active.map(i => territory(s, i)), top = Math.max(...lands), hc = s.cells.find(c => c.ht), hOwner = hc ? hc.o : -1;
+    s.goals.forEach(g => { if (g.id === 'land') active.forEach(i => { if (territory(s, i) === top && top > 0) { s.players[i].bonus = (s.players[i].bonus || 0) + g.pts; g.by = i; } }); if (g.id === 'heart' && hOwner >= 0) { s.players[hOwner].bonus = (s.players[hOwner].bonus || 0) + g.pts; g.by = hOwner; } });
+  }
+  const T = !!s.settings.teams, rows = active.map(i => ({ seat: i, score: treasure(s.players[i].deck) + (s.players[i].bonus || 0), bonus: s.players[i].bonus || 0, land: territory(s, i), out: s.players[i].out }));
   if (T) rows.forEach(r => { const m = rows.filter(q => q.seat % 2 === r.seat % 2); r.team = r.seat % 2; r.tscore = m.reduce((a, q) => a + q.score, 0); r.tland = m.reduce((a, q) => a + q.land, 0); r.tout = m.every(q => q.out) ? 1 : 0; });
   const cmp = T ? (a, b) => (a.tout - b.tout) || (b.tscore - a.tscore) || (b.tland - a.tland) : (a, b) => (a.out - b.out) || (b.score - a.score) || (b.land - a.land);
   const order = rows.slice().sort(cmp);
@@ -1009,7 +1082,7 @@ function endTurn(s) {
   let p = s.turn.p, guard = 0;
   while (guard++ < 200) {
     p = (p + 1) % n;
-    if (p === 0) { s.turn.round++; if (s.turn.round > s.settings.rounds) { finish(s); return; } if ((s.settings.rules || []).includes('chaos')) chaosEvent(s); }
+    if (p === 0) { s.turn.round++; if (s.turn.round > s.settings.rounds) { finish(s); return; } if ((s.settings.rules || []).includes('chaos')) chaosEvent(s); roundStart(s); }
     const pl = s.players[p];
     if (pl.out) continue;
     if (pl.skipNext > 0) { pl.skipNext--; log(s, p, `${pl.name} loses this turn.`); continue; }
@@ -1097,7 +1170,7 @@ function handleTurn(s, seat, a) {
       const r = RECIPES[a.recipe]; if (!r) fail('Unknown recipe.');
       for (const k in r.needs) if ((D[k] || 0) < r.needs[k]) fail('You are missing ingredients.');
       for (const k in r.needs) takeFrom(D, k, r.needs[k]);
-      mergeInto(D, r.makes); log(s, seat, `${nmS} forges a ${r.n}.`); endTurn(s); return;
+      mergeInto(D, r.makes); log(s, seat, `${nmS} forges a ${r.n}.`); if (s.goals) goalHit(s, 'forge', seat); endTurn(s); return;
     }
     case 'trade': {
       let g = 0, t = 0;
@@ -1309,7 +1382,7 @@ function ratingResults(s) {
   });
 }
 
-return { initOf, replay, replayStep, devAct, tryDev, CARDS, MINERALS, TRADEABLE, RECIPES, START_HAND, TIERS, STALL_MS, stallMs, friend, RULES, ruleList, ruleCode, parseRuleCode, setRng, createGame, act, tryAct, forceAdvance, timeUp, who, claimable, attackable, nbrs, heartCells, autoPay, checkPay, treasure, total, territory, owned, hasDef, tierOf, ratingResults, lootText, clone };
+return { initOf, replay, replayStep, devAct, tryDev, CARDS, MINERALS, TRADEABLE, RECIPES, START_HAND, TIERS, STALL_MS, stallMs, friend, bountyLeader, EVENTS, GOALS, goalTarget, RULES, ruleList, ruleCode, parseRuleCode, setRng, createGame, act, tryAct, forceAdvance, timeUp, who, claimable, attackable, nbrs, heartCells, autoPay, checkPay, treasure, total, territory, owned, hasDef, tierOf, ratingResults, lootText, clone };
 })();
 if (typeof module !== 'undefined') module.exports = RECO;
 /* ===== RECOMPASSED computer players =====
@@ -1855,8 +1928,8 @@ const S = {
   auth: { mode: 'in', name: '', pw: '', pw2: '', lpw: '', lpw2: '', remember: false, err: '', busy: false, fails: 0, lockUntil: 0 },
   profile: null, profileLoaded: false, ladder: [], lobbies: [], code: null, gameDoc: null, seats: [], gameRef: null,
   local: null, draft: null, busy: false, modal: null, unsub: {}, cache: {}, rated: {},
-  cfg: { max: 2, size: 8, mode: 'rounds', rounds: 15, minutes: 20, pub: true, spec: true },
-  lset: { n: 2, wn: 2, wcpus: ['ferro', 'zechend', 'quartz', 'onyx'], speed: 'normal', kinds: ['h', 'h', 'h', 'h'], cpus: ['', 'ferro', 'quartz', 'onyx'], names: ['Player 1', 'Player 2', 'Player 3', 'Player 4'], size: 8, mode: 'rounds', rounds: 15, minutes: 20, trader: true },
+  cfg: { max: 2, size: 8, mode: 'rounds', rounds: 8, minutes: 20, pub: true, spec: true },
+  lset: { n: 2, wn: 2, wcpus: ['ferro', 'zechend', 'quartz', 'onyx'], speed: 'normal', kinds: ['h', 'h', 'h', 'h'], cpus: ['', 'ferro', 'quartz', 'onyx'], names: ['Player 1', 'Player 2', 'Player 3', 'Player 4'], size: 8, mode: 'rounds', rounds: 8, minutes: 20, trader: true },
   ui: { sel: null, mode: null, card: null, tab: 'all', joinCode: '', ack: -1, logSeen: -1, resultsClosed: false, revSeen: 0, err: '', lenTyped: null, dieSeen: -1, menuRolled: false },
 };
 const freshUI = () => ({ sel: null, mode: null, card: null, tab: 'all', joinCode: S.ui.joinCode, ack: -1, logSeen: -1, resultsClosed: false, revSeen: 0, err: '', lenTyped: null, dieSeen: -1, menuRolled: false });
@@ -2283,31 +2356,46 @@ function menuView() {
   <div class="menu-in">${S.pendingJoin ? `<div class="note invite" role="status">You are invited to table <b class="mono">${esc(S.pendingJoin)}</b>. ${signed ? 'Joining now…' : online ? 'Sign in to join it.' : 'Open the shared link to play online.'}</div>` : ''}<div class="menu-title"><span class="pill">${online ? 'Online multiplayer' : 'Offline copy'}</span><h1 class="logotype">RECOMPASSED</h1><div class="tag">Claim the ground. Hoard the minerals.</div>
     <button class="menu-die" data-act="menudie" aria-label="Roll the die">${dieHTML(5)}<span class="xs mono">Tap to roll</span></button></div>
   <nav class="mlist" aria-label="Main menu">
-    ${resume ? item(resume[0], '', 'compass', resume[1], resume[2], 'pri') : ''}
-    ${item('nav', 'home', 'compass', 'Play online', signed ? 'Host a table or join with a code' : online ? 'Sign in, then host or join' : 'Needs the shared link', resume ? '' : 'pri', !online)}
-    ${item('watchsetup', '', 'reveal', 'Watch computers', 'Computers play each other, you watch')}
-    ${item('tutorial', '', 'reveal', 'Tutorial', 'A guided practice match, about 5 minutes')}
+    <div class="mgroup"><div class="mhead">Play</div><div class="mgrid">
+    ${resume ? item(resume[0], '', 'compass', resume[1], resume[2], 'pri wide') : ''}
+    ${item('nav', 'home', 'compass', 'Play online', signed ? 'Host a table or join with a code' : online ? 'Sign in, then host or join' : 'Needs the shared link', resume ? '' : 'pri wide', !online)}
     ${item('vscpu', '', 'forge', 'Play vs computer', 'Practice solo, no account needed')}
-    ${item('nav', 'localsetup', 'skip', 'Pass &amp; play', '2 to 4 players on one device')}
-    ${item('nav', 'replays', 'reveal', 'Replays', 'Watch finished matches back, with move grades')}
-    ${signed && canAdm() ? item('nav', 'admin', 'forge', S.dev ? 'Developer: players' : 'Moderation', S.dev ? 'Elo, status, bans, reports, badges' : 'Reports, mutes and short suspensions') : ''}
-    ${signed ? item('nav', 'club', 'compass', 'Club', clubOf() ? 'Tag ' + esc(clubOf()) + ' &middot; ladder and chat' : 'Join or start a club') : ''}
-    ${item('nav', 'mybots', 'forge', 'My computers', mybLoad().length ? mybLoad().length + ' built by you' : 'Build your own opponent')}
-    ${item('nav', 'puzzles', 'forge', 'Puzzles', puzLoad().length ? puzLoad().filter(x => !puzDone()[x.id]).length + ' from your mistakes to solve' : 'Built from your own mistakes')}
-    ${signed && !S.noAccount ? item('nav', 'seasons', 'diamond', 'Seasons', seasonName(seasonKey()) + ' ends in ' + seasonEndsIn() + ' days') : ''}
+    ${item('nav', 'localsetup', 'skip', 'Pass &amp; play', '2 to 4 players, one device')}
     ${signed && !S.noAccount ? item('nav', 'daily', 'compass', 'Daily challenge', dailyMenuNote()) : ''}
-    ${signed && !S.noAccount ? item('nav', 'stats', 'forge', 'My stats', 'Elo graph, win rates, land heat map, titles') : ''}
-    ${signed ? item('nav', 'rewards', 'forge', 'Rewards', 'Board themes and banners to unlock') : ''}
-    ${signed ? item('nav', 'cups', 'diamond', 'Tournaments', 'Knockout brackets for 3 to 8 players') : ''}
-    ${signed ? item('nav', 'friends', 'compass', 'Friends', 'See who is online, join or watch their table') : ''}
-    ${item('nav', 'ladder', 'diamond', 'Ladder', signed ? 'Ranks, Elo and wins' : 'Sign in to see it', '', !online)}
-    ${item('nav', 'cards', 'forge', 'Cards', 'Every card, with its rarity')}
+    ${signed ? item('nav', 'cups', 'diamond', 'Tournaments', 'Knockout brackets, 3 to 8 players') : ''}
+    ${item('watchsetup', '', 'reveal', 'Watch computers', 'Computers play, you watch')}
+    </div></div>
+    <div class="mgroup"><div class="mhead">Learn and practice</div><div class="mgrid">
+    ${item('tutorial', '', 'reveal', 'Tutorial', 'Guided match, about 5 minutes')}
     ${item('nav', 'rules', 'reveal', 'How to play', 'The rules in two minutes')}
+    ${item('nav', 'cards', 'forge', 'Cards', 'Every card, with its rarity')}
+    ${item('nav', 'puzzles', 'forge', 'Puzzles', puzLoad().length ? puzLoad().filter(x => !puzDone()[x.id]).length + ' from your mistakes' : 'Built from your own mistakes')}
+    ${item('nav', 'replays', 'reveal', 'Replays', 'Watch matches back, with grades')}
+    ${item('nav', 'mybots', 'forge', 'My computers', mybLoad().length ? mybLoad().length + ' built by you' : 'Build your own opponent')}
+    </div></div>
+    <div class="mgroup"><div class="mhead">You and community</div><div class="mgrid">
     ${signed ? item('nav', 'me', 'ember', 'My profile', esc(p.name) + ' &middot; ' + p.elo + ' Elo') : online ? item('nav', 'home', 'ember', 'Sign in', 'Or create an account') : ''}
+    ${signed && !S.noAccount ? item('nav', 'stats', 'forge', 'My stats', 'Elo graph, win rates, heat map') : ''}
+    ${signed ? item('nav', 'rewards', 'forge', 'Rewards', 'Board themes and banners') : ''}
+    ${signed && !S.noAccount ? item('nav', 'seasons', 'diamond', 'Seasons', seasonName(seasonKey()) + ', ' + seasonEndsIn() + ' days left') : ''}
+    ${item('nav', 'ladder', 'diamond', 'Ladder', signed ? 'Ranks, Elo and wins' : 'Sign in to see it', '', !online)}
+    ${signed ? item('nav', 'friends', 'compass', 'Friends', 'See who is online') : ''}
+    ${signed ? item('nav', 'club', 'compass', 'Club', clubOf() ? 'Tag ' + esc(clubOf()) + ', ladder and chat' : 'Join or start a club') : ''}
+    ${signed && canAdm() ? item('nav', 'admin', 'forge', S.dev ? 'Developer' : 'Moderation', S.dev ? 'Players, bans, reports, badges' : 'Reports, mutes, suspensions') : ''}
+    </div></div>
     <div class="row" style="gap:8px;margin-top:4px"><button class="btn sm ghost" data-act="settings">Settings</button>${signed ? '<button class="btn sm ghost" data-act="askout">Sign out</button>' : ''}</div>
   </nav></div></section>`;
 }
 
+function homeQuick(readOnly) {
+  const t = (act, v, ico, title, sub, cls = '') => `<button class="mbtn ${cls}" data-act="${act}" ${v ? `data-v="${v}"` : ''}><span class="mico">${icon(ico, '')}</span><span class="mtx"><b>${title}</b><span>${sub}</span></span><span class="marr" aria-hidden="true"></span></button>`;
+  return `<h2 class="sect">Play now</h2><div class="mgrid" style="margin-top:12px">${t('nav', 'create', 'compass', 'Host a table', 'Pick a board, length and rules', readOnly ? '' : 'pri')}${t('nav', 'daily', 'compass', 'Daily challenge', dailyMenuNote())}${t('nav', 'cups', 'diamond', 'Tournaments', 'Knockout brackets')}${t('nav', 'localsetup', 'skip', 'Pass &amp; play', 'One device, 2 to 4 players')}</div>`;
+}
+function homeQuestsHTML(p) {
+  const q = questState(p), ids = weekQuests(), d = p.daily || {}, club = clubOf();
+  return `<div class="panel"><h3>This week</h3>${ids.map(id => { const Q = QUESTS[id], pr = Math.min(Q.t, q.prog[id] || 0), done = !!q.done[id]; return `<div class="xs" style="margin-top:10px"><b>${esc(Q.n)}</b> <span class="mu">${done ? 'done' : pr + '/' + Q.t}</span><div class="qrow" style="margin-top:4px"><div class="qbar"><i style="width:${Math.round(pr / Q.t * 100)}%"></i></div></div></div>`; }).join('')}
+  <div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap"><span class="chipx">Daily streak ${d.streak || 0}</span>${club ? `<button class="btn sm ghost" data-act="nav" data-v="club">Club ${esc(club)}</button>` : '<button class="btn sm ghost" data-act="nav" data-v="club">Join a club</button>'}<button class="btn sm ghost" data-act="nav" data-v="stats">My stats</button></div></div>`;
+}
 function homeView() {
   const p = S.profile, open = S.lobbies.filter(l => l.code !== S.code && Date.now() - l.createdAt < 45 * 60000 && (l.n || 1) < l.max && !l.live);
   const readOnly = S.canWrite === false;
@@ -2316,20 +2404,28 @@ function homeView() {
     : S.code ? banner('You are at a table', `Table <b class="mono">${esc(S.code)}</b> is open.`, 'backtable', 'Return to table')
     : p && p.activeGame ? banner('Match in progress', `You have a table open: <b class="mono">${esc(p.activeGame)}</b>`, 'resume', 'Resume') : '';
   const slowP = p && !S.noAccount ? slowPanelHTML() : '';
-  return `<section class="hero"><div class="sky">${SPR.cloud('cloud c1')}${SPR.cloud('cloud c2')}</div>
+  const compact = p && !S.noAccount && (p.games || 0) >= 3;
+  const welcome = compact ? `<section class="panel row" style="margin-top:8px;gap:14px;align-items:center">${avatar(p.av, 48)}<div class="grow"><div class="eyebrow">Welcome back</div><h2 style="margin:0">${esc(p.name)}</h2></div><div class="row" style="gap:10px">${tierBadge(p.elo)}<span class="mono">${p.elo} Elo</span></div></section>` : '';
+  return `${welcome}${compact ? '' : `<section class="hero"><div class="sky">${SPR.cloud('cloud c1')}${SPR.cloud('cloud c2')}</div>
   <div class="hero-in"><div class="hero-txt"><span class="pill">Online multiplayer</span><h1 class="logotype">RECOMPASSED</h1><div class="tag">Claim the ground. Hoard the minerals.</div>
   <p>Take squares, play your cards, forge something rare. When the last round ends, the biggest pile of minerals wins.</p>
   <div class="row cta"><button class="btn pri" data-act="nav" data-v="create" ${readOnly ? 'disabled' : ''}>Host a table</button><button class="btn" data-act="nav" data-v="localsetup">Pass &amp; play</button><button class="btn ghost" data-act="nav" data-v="rules">How it works</button></div></div>
   <div class="hero-art">${icon('compass', 'big-spr')}<span class="fl f1">${icon('diamond', '')}</span><span class="fl f2">${icon('ember', '')}</span><span class="fl f3">${icon('gold', '')}</span><span class="fl f4">${icon('platinum', '')}</span></div></div>
-  <div class="hero-stats"><span>2 to 4 players</span><span>6, 8 or 12 boards</span><span>Rarer cards glow</span></div></section>
+  <div class="hero-stats"><span>2 to 4 players</span><span>6, 8 or 12 boards</span><span>Rarer cards glow</span></div></section>`}
   ${readOnly ? '<div class="note" style="margin-top:16px">You have view-only access to this page, so you can browse the ladder but not host or join online tables. Ask the owner for Contributor access.</div>' : ''}
   ${resume}${slowP}
+  ${p && !S.noAccount ? homeQuick(readOnly) : ''}
+  <h2 class="sect">Join a game</h2>
   <div class="grid2">
     <div class="panel"><h3>Join with a code</h3><div class="joinrow"><input id="joinCode" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" value="${esc(S.ui.joinCode)}" aria-label="Table code"><button class="btn pri" data-act="join" ${readOnly ? 'disabled' : ''}>Join</button></div>
       <p class="mu sm" style="margin-top:10px">Ask the host for their 5 character code. Opening a match that has started puts you in as a spectator.</p></div>
     <div class="panel"><h3>Open tables</h3>${open.length ? `<div class="list">${open.map(l => `<div class="li"><span>${avatar(l.hav, 32)}</span><div class="grow"><div class="t">${esc(l.host)}</div><div class="xs mono mu">${l.size}x${l.size} board, ${lenText(l)}, ${l.n || 1}/${l.max} players</div></div><button class="btn sm pri" data-act="joinc" data-c="${esc(l.code)}" ${readOnly ? 'disabled' : ''}>Join</button></div>`).join('')}</div>` : '<p class="mu sm">No public tables right now. Host one and it appears here for other players.</p>'}</div>
     ${(() => { const live = S.lobbies.filter(l => l.live && l.code !== S.code && Date.now() - (l.liveT || 0) < 240000); return live.length ? `<div class="panel"><h3>Live matches</h3><div class="list">${live.map(l => `<div class="li"><span>${avatar(l.hav, 32)}</span><div class="grow"><div class="t">${esc(l.host)}'s table</div><div class="xs mono mu">${l.n || 2} players &middot; ${l.size}x${l.size}</div></div><button class="btn sm pri" data-act="joinc" data-c="${esc(l.code)}">Watch</button></div>`).join('')}</div></div>` : ''; })()}
+  </div>
+  <h2 class="sect">Your progress</h2>
+  <div class="grid2">
     <div class="panel"><h3>Your record</h3>${p ? `<div class="stats">${stat(p.elo, 'Elo')}${stat(p.wins || 0, 'Wins')}${stat(p.games || 0, 'Games')}${stat(rankPos(p.uid) ? '#' + rankPos(p.uid) : '-', 'Ladder')}</div><div class="row" style="margin-top:14px">${tierBadge(p.elo)}<button class="btn sm ghost" data-act="nav" data-v="me">View profile</button></div>` : '<p class="mu sm">Loading your profile…</p>'}</div>
+    ${p && !S.noAccount ? homeQuestsHTML(p) : ''}
     <div class="panel"><h3>Top miners</h3>${S.ladder.length ? `<div class="list">${S.ladder.slice(0, 5).map((x, i) => `<div class="li click" data-uid="${esc(x.uid)}"><span class="pos p${i + 1}" style="width:30px">${i + 1}</span>${avatar(x.av, 30)}<div class="grow t">${bdg(x, 2)}${esc(x.name)}</div><span class="mono">${x.elo}</span></div>`).join('')}</div>` : '<p class="mu sm">Nobody is ranked yet.</p>'}</div>
   </div>`;
 }
@@ -4042,6 +4138,22 @@ EACT.teamset = D => {
   else if (sc === 'lset') { S.lset.teams = on; if (on) S.lset.n = 4; render(); }
   else updateSettings({ teams: on, ...(on ? { max: 4 } : {}) });
 };
+
+/* ---- bar showing match goals and the next scheduled event ---- */
+function ruleBarHTML(s) {
+  const goals = s.goals || [], omen = s.omen, R = s.settings.rules || [];
+  const extra = s.phase !== 'playing' ? '' : [
+    R.includes('bounty') ? (() => { const l = RECO.bountyLeader(s); return l >= 0 ? `<span class="chipx hot"><b>Bounty</b> on ${esc(s.players[l].name)}: capture from them for a gold</span>` : `<span class="chipx"><b>Bounty</b> no leader yet</span>`; })() : '',
+    R.includes('upkeep') ? `<span class="chipx"><b>Upkeep</b> due in ${4 - ((s.turn.round - 1) % 4)} round${4 - ((s.turn.round - 1) % 4) === 1 ? '' : 's'}</span>` : '',
+  ].join('');
+  if (!goals.length && !omen && !extra) return '';
+  const nm = i => esc(s.players[i].name);
+  const gl = goals.map(g => { const d = GOAL_D(s, g.id), st = g.by !== undefined ? `<b style="color:${SEATCOL[g.by]}">${nm(g.by)}</b>` : RECO.GOALS[g.id].end ? 'decided at the end' : 'open';
+    return `<span class="chipx" title="${esc(d)}"><b>${esc(RECO.GOALS[g.id].n)}</b> +${g.pts}: ${esc(d)} <span class="mu">(${st})</span></span>`; }).join('');
+  const om = omen && s.phase === 'playing' ? `<span class="chipx hot"><b>Next round: ${esc(RECO.EVENTS[omen.id].n)}</b> ${esc(RECO.EVENTS[omen.id].d)}</span>` : '';
+  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center">${goals.length ? '<span class="eyebrow mu">Goals</span>' : ''}${gl}${om}${extra}</div>`;
+}
+const GOAL_D = (s, id) => RECO.GOALS[id].d.replace('{N}', RECO.goalTarget(s));
 /* ===== clubs, replay sharing ===== */
 const CLUB_RE = /^[A-Z0-9]{2,4}$/;
 const clubOf = () => (S.profile && S.profile.club) || '';
@@ -4141,7 +4253,7 @@ const ES = {
   'Host a table': 'Crear una mesa', 'Host a table or join with a code': 'Crea una mesa o únete con un código', 'Pass & play': 'Pasar y jugar', 'How it works': 'Cómo se juega', 'How to play': 'Cómo jugar', 'How RECOMPASSED works': 'Cómo funciona RECOMPASSED', 'Play online': 'Jugar en línea', 'Play vs computer': 'Jugar contra la computadora', 'Practice solo, no account needed': 'Practica solo, sin cuenta', 'Online multiplayer': 'Multijugador en línea', 'One device': 'Un dispositivo', 'Play now': 'Jugar ya', 'Take your time': 'Sin prisa',
   'Create table': 'Crear mesa', 'Start match': 'Empezar partida', 'New match': 'Partida nueva', 'Players': 'Jugadores', 'Board': 'Tablero', 'Length': 'Duración', 'Rounds': 'Rondas', 'Timer': 'Reloj', 'Visibility': 'Visibilidad', 'Spectators': 'Espectadores', 'Pace': 'Ritmo', 'Can watch': 'Pueden mirar', 'Players only': 'Solo jugadores', 'Code only': 'Solo con código', 'Listed in open tables': 'En la lista de mesas abiertas', 'Minerals Trader': 'Comerciante de minerales', 'Uses a turn': 'Gasta un turno', 'Free action': 'Acción gratis', 'Match length': 'Duración de la partida',
   'Or type your own rounds': 'O escribe tus rondas', 'Each round, every player gets one turn.': 'En cada ronda, cada jugador tiene un turno.', 'Computer': 'Computadora', 'Human': 'Persona', 'Beginner': 'Principiante', 'Normal': 'Normal',
-  'House rules': 'Reglas de la casa', 'Big pockets': 'Bolsillos grandes', 'Peace treaty': 'Tratado de paz', 'Chaos mode': 'Modo caos', 'Heart rush': 'Fiebre del Corazón', 'Rules code': 'Código de reglas', 'Use code': 'Usar código', 'Copy code': 'Copiar código',
+  'House rules': 'Reglas de la casa', 'Big pockets': 'Bolsillos grandes', 'Peace treaty': 'Tratado de paz', 'Chaos mode': 'Modo caos', 'Heart rush': 'Fiebre del Corazón', 'Scheduled events': 'Eventos programados', 'Ripening squares': 'Casillas que maduran', 'Match goals': 'Metas de la partida', 'Land upkeep': 'Mantenimiento de tierras', 'Bounty on the leader': 'Recompensa por el líder', 'Comeback bonus': 'Bono de remontada', 'Goals': 'Metas', 'Rules code': 'Código de reglas', 'Use code': 'Usar código', 'Copy code': 'Copiar código',
   'Everyone starts with double the cards.': 'Todos empiezan con el doble de cartas.', 'No invasions or Army Gambits during the first 3 rounds.': 'Sin invasiones ni Army Gambit en las 3 primeras rondas.', 'A random event shakes things up at the start of every round.': 'Un evento al azar sacude la partida al inicio de cada ronda.', 'The Heart holds double the loot.': 'El Corazón guarda el doble de botín.',
   'My profile': 'Mi perfil', 'My stats': 'Mis estadísticas', 'Edit profile': 'Editar perfil', 'View profile': 'Ver perfil', 'Your record': 'Tu historial', 'Recent matches': 'Partidas recientes', 'Achievements': 'Logros', 'Wins': 'Victorias', 'Losses': 'Derrotas', 'Games': 'Partidas', 'Win rate': 'Porcentaje de victorias', 'Elo': 'Elo', 'Rank': 'Rango', 'Best pile': 'Mejor montón',
   'Friends': 'Amigos', 'Your people': 'Tu gente', 'Add a friend': 'Añadir un amigo', 'Replays': 'Repeticiones', 'Watch finished matches back, with move grades': 'Revive partidas con nota para cada jugada', 'Open a replay by table code': 'Abrir una repetición con el código de mesa', 'On this device': 'En este dispositivo', 'Your online matches': 'Tus partidas en línea', 'Watch it back': 'Míralo de nuevo',
@@ -4394,7 +4506,7 @@ function gameView() {
   const spec = g.seat < 0 && !g.local && !fin;
   return `<section style="margin-top:8px"><div class="ghead">${banner}${specChips()}${s.settings.mode === 'time' ? `<span class="chipx clock ${fin ? '' : s.endsAt - Date.now() < 60000 ? 'low' : ''}" id="clock" title="Time left">${fin ? 'Time up' : fmtClock(s.endsAt - Date.now())}</span><span class="chipx">Round ${s.turn.round}</span>` : `<span class="chipx">Round ${Math.min(s.turn.round, s.settings.rounds)} of ${s.settings.rounds}</span>`}<span class="chipx">${s.settings.size}x${s.settings.size}</span><span class="chipx">Trader ${s.settings.traderTurn ? 'uses a turn' : 'is free'}</span>${s.settings.teams ? '<span class="chipx hot">2v2 teams</span>' : ''}${rulesChips(s.settings)}${spec ? '<span class="chipx hot">Spectating</span>' : ''}<span class="sp"></span>
     ${stalled ? '<button class="btn sm warn" data-act="force">Move on from stalled player</button>' : ''}${devOK(g) ? '<button class="btn sm" data-act="devpanel" style="border-color:var(--brass);color:var(--brass)">Dev</button>' : ''}${fin ? '<button class="btn sm" data-act="showresults">Results</button>' : ''}${!fin && ((g.local && meSeat(g) >= 0) || (g.seat >= 0 && !s.players[g.seat].out && S.canWrite !== false)) ? '<button class="btn sm warn" data-act="askforfeit">Forfeit</button>' : ''}<button class="btn sm ghost" data-act="${g.local ? 'endlocal' : 'leave'}">${g.local ? 'End match' : 'Leave table'}</button></div>
-  ${watchBarHTML(g)}${predBarHTML(g)}${puzBarHTML(g)}${whyBarHTML(g)}${mcBarHTML(g)}${coachHTML()}
+  ${watchBarHTML(g)}${ruleBarHTML(g.state)}${predBarHTML(g)}${puzBarHTML(g)}${whyBarHTML(g)}${mcBarHTML(g)}${coachHTML()}
   <div class="gmain"><div>${paintBannerHTML(g)}${hintBoxHTML(g)}${boardHTML(g)}${detailHTML(g)}
     ${g.canAct && !s.pending ? `<div class="actions" style="margin-top:10px">${S.ui.mode ? '<button class="btn warn" data-act="cancelmode">Cancel invasion</button>' : `<button class="btn" data-act="opentrader">Minerals Trader</button><button class="btn" data-act="pass">Pass turn</button>${hintOK(g) ? '<button class="btn" data-act="hint">Hint</button>' : ''}`}</div>` : ''}
     ${S.ui.mode && g.canAct ? '<p class="note" style="margin-top:10px">Pick a red-outlined enemy square that touches your land.</p>' : ''}</div>
@@ -4492,7 +4604,7 @@ function modalHTML(m) {
     case 'results': {
       const rr = RECO.ratingResults(s).slice().sort((a, b) => a.place - b.place || a.seat - b.seat), online = !g.local;
       return `<div class="mbox wide">${mClose}<h3>${rr[0] ? (s.settings.teams ? 'Team ' + (rr[0].seat % 2 + 1) + ' wins' : esc(s.players[rr[0].seat].name) + ' wins') : 'Match over'}</h3><p class="mu sm" style="margin-bottom:12px">${s.settings.teams ? 'Team 1 (' + esc(s.players[0].name) + ' and ' + esc(s.players[2].name) + ') ' + s.result.rows[0].tscore + ' points, Team 2 (' + esc(s.players[1].name) + ' and ' + esc(s.players[3].name) + ') ' + s.result.rows[1].tscore + '. Both teammates\' minerals are added together; ties go to the team holding more land.' : 'Every mineral in each deck, added up. Ties go to the player holding more land.'}</p>
-      ${rr.map(x => { const p = s.players[x.seat]; return `<div class="place ${x.place === 1 ? 'w' : ''}"><span class="n" style="color:${SEATCOL[x.seat]}">${x.place}</span>${avatar(p.avatar, 38)}<div class="grow"><b>${esc(p.name)}</b><div class="xs mono mu">${x.land} square${x.land === 1 ? '' : 's'}${p.out ? ', forfeited' : ''}</div></div><div style="text-align:right"><div class="turnb">${x.score}<span class="xs mu mono"> pts</span></div>${online ? `<div class="xs mono delta ${x.delta >= 0 ? 'up' : 'dn'}">${x.before} &rarr; ${x.after} (${x.delta >= 0 ? '+' : ''}${x.delta})</div>` : ''}</div></div>`; }).join('')}
+      ${rr.map(x => { const p = s.players[x.seat]; return `<div class="place ${x.place === 1 ? 'w' : ''}"><span class="n" style="color:${SEATCOL[x.seat]}">${x.place}</span>${avatar(p.avatar, 38)}<div class="grow"><b>${esc(p.name)}</b><div class="xs mono mu">${x.land} square${x.land === 1 ? '' : 's'}${(s.players[x.seat].bonus || 0) ? ', incl. +' + s.players[x.seat].bonus + ' goal bonus' : ''}${p.out ? ', forfeited' : ''}</div></div><div style="text-align:right"><div class="turnb">${x.score}<span class="xs mu mono"> pts</span></div>${online ? `<div class="xs mono delta ${x.delta >= 0 ? 'up' : 'dn'}">${x.before} &rarr; ${x.after} (${x.delta >= 0 ? '+' : ''}${x.delta})</div>` : ''}</div></div>`; }).join('')}
       ${S.ui.newAch && S.ui.newAch.length ? `<p class="note invite" style="margin:12px 0 0"><b>Achievement unlocked:</b> ${esc(S.ui.newAch.join(', '))}</p>` : ''}<div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn" data-act="showboard">Review the board</button>${rpBtns(g)}${g.local ? (S.local.daily ? dailyBtns() : '<button class="btn pri" data-act="rematchlocal">Rematch</button>') : S.gameDoc.cup ? '' : g.seat >= 0 ? (S.gameDoc.rematch ? '<button class="btn pri" data-act="rematch">Join rematch</button>' : '<button class="btn pri" data-act="rematch">Rematch</button>') : ''}<button class="btn ${g.local || g.seat >= 0 ? '' : 'pri'}" data-act="${g.local ? 'endlocal' : 'leave'}">${g.local ? 'Back to menu' : 'Leave table'}</button></div>${!g.local && g.seat >= 0 && !S.gameDoc.cup ? `<p class="xs mu" style="margin-top:8px">${S.gameDoc.rematch ? 'Someone started a rematch. Join to play again with the same settings.' : 'Rematch makes a new table with the same settings and invites everyone back.'}</p>` : ''}</div>`; }
   }
   return '';
