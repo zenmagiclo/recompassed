@@ -79,27 +79,21 @@ label.f{display:flex;flex-direction:column;gap:6px;font:700 11px var(--f-head);l
 .av .px{width:84%;height:84%}
 
 /* home hero */
-.hero{position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--line2),6px 6px 0 rgba(0,0,0,.4);margin-top:8px;padding:30px 28px 0;
-  background:linear-gradient(180deg,#1b4b92 0,#2c68b4 44%,#143a78 44.5%,#0c2a58 70%,#081a3a 100%)}
-.hero .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cloud{position:absolute;width:150px;left:-180px;opacity:.95;animation:drift 80s steps(240) infinite}
-.cloud.c1{top:16px}
-.cloud.c2{top:70px;width:96px;opacity:.65;animation-duration:110s;animation-delay:-55s}
-@keyframes drift{to{transform:translateX(calc(100vw + 360px))}}
-.hero-in{position:relative;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.hero-txt{flex:1 1 360px;min-width:0}
+.hero{position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--line2),6px 6px 0 rgba(0,0,0,.4);margin-top:8px;background:#081a3a}
+.hero-in{position:relative;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.hero-txt{display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%}
 .logotype{font-family:var(--f-logo);font-size:clamp(18px,4.6vw,38px);line-height:1.2;letter-spacing:.03em;color:#fff;text-shadow:3px 0 var(--pink),-3px 0 var(--cyan),0 5px 0 var(--ink);margin:14px 0 0;overflow-wrap:anywhere;text-transform:none}
 .logotype::before{display:none}
 .tag{font:700 12px var(--f-head);letter-spacing:.3em;text-transform:uppercase;color:#cfeaff;margin-top:16px}
 .hero p{max-width:46ch;color:#d8e9ff;margin-top:12px;font-size:19px}
 .hero .cta{margin-top:20px}
-.hero-art{position:relative;width:min(210px,42vw);aspect-ratio:1;flex:0 0 auto;margin-right:20px}
+.hero-art{position:relative;width:min(150px,36vw);aspect-ratio:1;flex:0 0 auto;margin:0 0 6px}
 .hero-art .big-spr{width:100%;height:100%}
 .fl{position:absolute;width:15%;min-width:34px;animation:bob 3s steps(4) infinite}
 .fl .px{width:100%;height:auto}
 .f1{left:-18%;top:6%}.f2{right:-20%;top:14%;animation-delay:-.8s}.f3{left:-8%;bottom:4%;animation-delay:-1.6s}.f4{right:-12%;bottom:0;animation-delay:-2.2s}
 @keyframes bob{50%{transform:translateY(-8px)}}
-.hero-stats{position:relative;display:flex;gap:10px 22px;flex-wrap:wrap;margin:26px -28px 0;padding:12px 28px;background:rgba(5,11,24,.7);border-top:3px solid var(--ink);font:700 11px var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.hero-stats{position:relative;display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center;margin:0;padding:12px 28px;background:rgba(5,11,24,.7);border-top:3px solid var(--ink);font:700 11px var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
 .hero-stats span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--pink);margin-right:8px;vertical-align:1px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px}
 .list{display:flex;flex-direction:column;gap:8px}
@@ -280,7 +274,7 @@ button.card:hover{transform:translateY(-4px)}
 .place.w{border-color:var(--k-gold);box-shadow:0 0 0 2px var(--k-gold),0 0 22px -4px var(--k-gold)}
 .delta.up{color:var(--ok)} .delta.dn{color:var(--danger)}
 .loading{display:grid;place-items:center;min-height:50vh;color:var(--mu);font:700 12px var(--f-head);letter-spacing:.2em;text-transform:uppercase}
-@media (max-width:560px){.hand .row>.mono{flex-basis:100%}.hero{padding:22px 16px 0}.hero-stats{margin-inline:-16px;padding-inline:16px}.card{--cw:150px}.top{gap:8px}.nav{margin-left:0}.me span:not(.tier){display:none}.hero-art{margin-right:0}}
+@media (max-width:560px){.hand .row>.mono{flex-basis:100%}.card{--cw:150px}.top{gap:8px}.nav{margin-left:0}.me span:not(.tier){display:none}.hero-art{margin-right:0}}
 
 /* ---- match length + clock ---- */
 .lenrow{align-items:flex-end;gap:10px}
@@ -326,14 +320,6 @@ input[type=password]:focus,input[type=number]:focus{outline:3px solid var(--cyan
 @media (prefers-reduced-motion:reduce){.die.tumble,.die.land,.die-shadow,.dice-res.show b{animation:none}}
 
 /* ---- main menu ---- */
-.menu{position:relative;overflow:hidden;margin-top:8px;padding:30px 28px;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--line2),6px 6px 0 rgba(0,0,0,.4);background:linear-gradient(180deg,#1b4b92 0,#2c68b4 38%,#143a78 38.5%,#0c2a58 70%,#081a3a 100%)}
-.menu .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.menu-in{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;align-items:start}
-.menu-title{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
-.menu-title .pill{margin-bottom:4px}
-.menu-title .tag{margin-top:14px}
-.menu-die{margin-top:26px;background:none;border:0;padding:0;display:flex;align-items:flex-end;gap:16px;color:#cfeaff;cursor:pointer}
-.menu-die .die{--d:88px}
 .menu-die:hover .die{filter:brightness(1.08)}
 .mlist{display:flex;flex-direction:column;gap:12px;min-width:0}
 .mbtn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:62px;padding:8px 40px 8px 10px;background:var(--slab2);border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--line2),0 4px 0 var(--ink);transition:transform .06s steps(2)}
@@ -353,7 +339,7 @@ input[type=password]:focus,input[type=number]:focus{outline:3px solid var(--cyan
 .mbtn.pri .marr{background:#2a0615}
 .mbtn.pri .mico{border-color:var(--ink)}
 .mbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-@media(max-width:820px){.menu-in{grid-template-columns:minmax(0,1fr);gap:22px}.menu{padding:22px 16px}.menu-die{margin-top:16px}}
+@media(max-width:820px){.mh,.hh{padding-inline:16px}.mb,.hs .hero-stats{padding-inline:16px}}
 @media(max-width:560px){.card{--cw:138px}.cards{gap:10px;padding:10px 2px;justify-content:center}.panel{padding:14px}}
 @media (prefers-reduced-motion:reduce){.mbtn:hover .marr,.mbtn:focus-visible .marr{animation:none}}
 
@@ -535,6 +521,51 @@ button:focus-visible,.cell:focus-visible,.heart:focus-visible,.card:focus-visibl
 .sect::after{content:"";flex:1;height:2px;background:var(--line2,#27407a);opacity:.7}
 .sect+.grid2{margin-top:12px}
 .qrow{display:flex;align-items:center;gap:10px;margin-top:8px}.qrow .qbar{flex:1;height:8px;background:var(--bg2);border:2px solid var(--ink)}.qrow .qbar i{display:block;height:100%;background:var(--cyan,#46dcf0)}
+
+.co{position:absolute;font-style:normal;font-weight:700;font-size:clamp(7px,1.1vw,10px);line-height:1;opacity:.55;pointer-events:none;letter-spacing:0;color:var(--fg,#e8f1ff)}
+.co.rk{top:2px;left:3px}.co.fl{bottom:2px;right:3px}
+.cell.sel .co{opacity:.9}
+
+/* ---- home scenery: sky with clouds and small dragons, a pixel waterline, a sea with creatures ---- */
+.menu{position:relative;overflow:hidden;margin-top:8px;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--line2),6px 6px 0 rgba(0,0,0,.4);background:#081a3a}
+.mh,.hh{position:relative;padding:30px 28px 46px;background:linear-gradient(180deg,#173f80 0,#2c68b4 70%,#5b97d6 100%)}
+.mh .sky,.hh .sky,.mb .sea,.hs .sea{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mh-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.mh .pill,.hh .pill{margin-bottom:6px}
+.logotype.big{font-size:clamp(20px,8.2vw,76px);line-height:1.1;white-space:nowrap;overflow-wrap:normal;letter-spacing:.02em;margin:6px 0 0;max-width:100%;text-shadow:4px 0 var(--pink),-4px 0 var(--cyan),0 7px 0 var(--ink)}
+.mh .tag,.hh .tag{margin-top:14px;text-align:center}
+.menu-die{margin-top:16px;background:none;border:0;padding:0;display:flex;align-items:flex-end;justify-content:center;gap:14px;color:#cfeaff;cursor:pointer}
+.menu-die .die{--d:60px}
+.menu-die:hover .die{filter:brightness(1.08)}
+.waves{position:absolute;left:0;right:0;bottom:0;height:18px;background:
+  linear-gradient(90deg,transparent 0 50%,#cfe6ff 50% 100%) 0 0/48px 4px repeat-x,
+  linear-gradient(90deg,#8cc0f0 0 25%,transparent 25% 100%) 12px 6px/48px 4px repeat-x,
+  linear-gradient(180deg,transparent 0 10px,#143a78 10px 100%);animation:wavesl 6s steps(8) infinite}
+@keyframes wavesl{to{background-position:48px 0,60px 6px,0 0}}
+.mb,.hs{position:relative;background:linear-gradient(180deg,#143a78 0,#0c2a58 40%,#081a3a 100%)}
+.mb{padding:70px 28px 84px}
+.menu-in{position:relative;width:100%;max-width:1040px;margin:0 auto;min-width:0}
+.mlist{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hs{padding-top:60px}
+.hs .hero-stats{background:rgba(5,11,24,.7)}
+.cr{position:absolute;display:block;left:0;will-change:transform}
+.cr .cs{display:block;width:100%;height:auto}
+.cld,.drg,.swim{animation:fly var(--s,100s) linear var(--d,0s) infinite;transform:translateX(-30vw)}
+.swim.rev{animation-name:flyl;left:auto;right:0;transform:translateX(30vw)}
+.drg.dr2,.drg.dr3{animation-name:flyl;left:auto;right:0;transform:translateX(30vw)}
+.cld{animation-timing-function:steps(400)}
+@keyframes fly{from{transform:translateX(-30vw)}to{transform:translateX(115vw)}}
+@keyframes flyl{from{transform:translateX(30vw)}to{transform:translateX(-115vw)}}
+.rev .cs,.drg.dr2 .cs,.drg.dr3 .cs{transform:scaleX(-1)}
+.drg .fa{animation:wing .6s steps(1) infinite}.drg .fb{position:absolute;left:0;top:0;animation:wing .6s steps(1) infinite reverse}
+@keyframes wing{0%{opacity:1}50%{opacity:0}}
+.swim .cs{animation:bobs 3.4s steps(6) infinite}.swim.jel .cs{animation-duration:2.4s}
+@keyframes bobs{50%{transform:translateY(-6px)}}
+.swim.rev .cs{animation-name:bobsr}@keyframes bobsr{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-6px)}}
+.drg.dr2 .cs,.drg.dr3 .cs{animation:none}
+@media (prefers-reduced-motion:reduce){.cld,.drg,.swim,.waves,.swim .cs,.drg .fa,.drg .fb{animation:none}.cr{left:12%}.swim.rev,.drg.dr2,.drg.dr3{left:auto;right:12%}.drg .fb{display:none}}
+@media (max-width:820px){.mb{padding:64px 16px 80px}}
+.hh .btn.ghost{background:rgba(5,11,24,.6);color:#e8f4ff}
 </style>
 <div id="bar"></div><main id="stage" class="wrap"></main><div id="modal" hidden></div><div id="toast" role="status" aria-live="polite"></div>
 <script>window.RECO_SB={url:'https://mhgimcfxyfusrwuurrhd.supabase.co',key:'sb_publishable_RKlES1D5HkY-2nQQyBbUMA_TUwi0Bta'};
@@ -812,6 +843,8 @@ const RECIPES = {
   enlighten: { n: 'Enlightened Ember', needs: { ember: 1, enlightener: 1, forge: 1 }, makes: { enlightened: 1 } },
   backsplash: { n: 'Backsplash', needs: { tanked: 2, forge: 1 }, makes: { backsplash: 1 } },
 };
+/* Cards that can be offered in the starting draft. */
+const DRAFT_POOL = ['gold', 'platinum', 'diamond', 'ember', 'skip', 'doubletake', 'reveal', 'fakeout', 'armygambit', 'invasion', 'heightinvasion', 'tanked', 'backsplash', 'raredeck', 'mineattack'];
 const START_HAND = { bronze: 5, silver: 3, gold: 1, invasion: 1, basicdeck: 1, skip: 1 };
 const BASIC_COMP = { bronze: 30, silver: 18, gold: 5 };
 const RARE_COMP = { gold: 12, platinum: 10, diamond: 6, ember: 2 };
@@ -828,6 +861,7 @@ const RULES = {
   goals: { k: 'O', n: 'Match goals', d: 'Three public goals are worth bonus points.' },
   upkeep: { k: 'U', n: 'Land upkeep', d: 'Every 4 rounds each player pays 1 bronze for every 3 squares held.' },
   bounty: { k: 'B', n: 'Bounty on the leader', d: 'Capture a square from a player who leads by 2 or more squares and win a gold.' },
+  draft: { k: 'D', n: 'Starting draft', d: 'Before the match, each player picks 1 of 3 random cards to add to their hand.' },
   catchup: { k: 'K', n: 'Comeback bonus', d: 'The smallest territory gets a silver each round while 3 or more squares behind the leader.' },
 };
 /* The territory leader, only when strictly ahead by 2 or more squares; used by the bounty rule. */
@@ -968,6 +1002,10 @@ function createGame(o) {
   if (R0.includes('rich')) s.players.forEach(p => { for (const k in p.deck) p.deck[k] *= 2; });
   if (R0.includes('goals')) { const ids = Object.keys(GOALS); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } s.goals = ids.slice(0, 3).map(id => ({ id, pts: GOALS[id].pts })); }
   if (R0.includes('heart')) for (const k in s.heartLoot) s.heartLoot[k] *= 2;
+  if (R0.includes('draft')) {
+    s.draftOpts = s.players.map(() => { const pool = DRAFT_POOL.slice(), out = []; while (out.length < 3) out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]); return out; });
+    s.pending = { kind: 'draft', who: 0, options: s.draftOpts[0].slice() };
+  }
   log(s, -1, 'The game begins. ' + s.players[0].name + ' goes first.' + (R0.length ? ' House rules: ' + R0.map(k => RULES[k].n).join(', ') + '.' : ''));
   INITS.set(s.seed, clone(s)); if (INITS.size > 30) INITS.delete(INITS.keys().next().value);
   return s;
@@ -1002,12 +1040,15 @@ function attackable(s, seat, wantHeart, onlyFrom) {
   });
   return [...out];
 }
+/* Chess-style square names: columns A to L from the left, rows 1 to N from the bottom, so A1 is the bottom-left square. */
+const cellName = (N, i) => String.fromCharCode(65 + i % N) + (N - Math.floor(i / N));
+const heartName = N => { const h = heartCells(N); return cellName(N, h[0]) + '-' + cellName(N, h[3]); };
 function takeCell(s, idx, seat, how) {
   const c = s.cells[idx]; let loot; const prev = c.o, bl = (s.settings.rules || []).includes('bounty') && prev >= 0 ? bountyLeader(s) : -1;
   if (c.ht) { heartCells(s.N).forEach(i => { s.cells[i].o = seat; }); loot = s.heartLoot; }
   else { c.o = seat; loot = c.l; }
   mergeInto(s.players[seat].deck, loot);
-  log(s, seat, `${nm(s, seat)} ${how || 'claims'} ${c.ht ? 'the Heart' : 'a square'} and collects ${lootText(loot)}.`);
+  log(s, seat, `${nm(s, seat)} ${how || 'claims'} ${c.ht ? 'the Heart (' + heartName(s.N) + ')' : cellName(s.N, idx)} and collects ${lootText(loot)}.`);
   if (bl >= 0 && prev === bl && !friend(s, prev, seat)) { addTo(s.players[seat].deck, 'gold'); log(s, seat, `Bounty: ${s.players[seat].name} collects a gold for hitting the leader.`); }
   if (s.goals) { if (prev >= 0 && !friend(s, prev, seat)) goalHit(s, 'cap', seat); if (territory(s, seat) >= goalTarget(s)) goalHit(s, 'six', seat); }
 }
@@ -1214,8 +1255,23 @@ function handleTurn(s, seat, a) {
   }
   fail('Unknown action.');
 }
+/* Move the starting draft on to the next player who is still in, or end it. */
+function draftNext(s, from) {
+  let i = from + 1;
+  while (i < s.players.length && s.players[i].out) i++;
+  if (i < s.players.length) { s.pending = { kind: 'draft', who: i, options: s.draftOpts[i].slice() }; return; }
+  s.pending = null; delete s.draftOpts;
+  log(s, -1, 'The draft is done. ' + s.players[s.turn.p].name + ' takes the first turn.');
+  if (s.players[s.turn.p].out) endTurn(s);
+}
 function handlePending(s, seat, a) {
   const pd = s.pending, f = s.flow;
+  if (pd.kind === 'draft') {
+    if (a.type !== 'draft' || !pd.options.includes(a.card)) fail('Choose one of the three cards.');
+    addTo(s.players[seat].deck, a.card);
+    log(s, seat, `${nm(s, seat)} drafts ${CARDS[a.card].n}.`);
+    draftNext(s, seat); return;
+  }
   if (pd.kind === 'react') {
     const D = s.players[seat].deck, atk = f.actor;
     if (a.type !== 'respond') fail('Respond to the attack first.');
@@ -1245,7 +1301,8 @@ function handlePending(s, seat, a) {
 /* Settle whatever is waiting on a player (used when time runs out on them or they forfeit). */
 function autoResolve(s, w) {
   const pd = s.pending;
-  if (pd.kind === 'react') handlePending(s, w, { type: 'respond', choice: 'allow' });
+  if (pd.kind === 'draft') handlePending(s, w, { type: 'draft', card: pd.options[0] });
+  else if (pd.kind === 'react') handlePending(s, w, { type: 'respond', choice: 'allow' });
   else if (pd.kind === 'give') { const d = s.players[w].deck, k = Object.keys(d)[0]; handlePending(s, w, { type: 'give', card: k }); }
   else handlePending(s, w, { type: 'pick', idx: pd.options[0] });
 }
@@ -1328,6 +1385,26 @@ function devAct(st, a) {
     }
     case 'die': { if (a.n >= 1 && a.n <= 6) s.forceDie = Math.floor(a.n); else delete s.forceDie; break; }
     case 'time': { if (s.settings.mode === 'time' && s.endsAt) s.endsAt += Math.max(-3600000, Math.min(3600000, Math.floor(+a.ms || 0))); break; }
+    case 'restore': {
+      const r = a.state; if (!r || r.seed !== s.seed || !Array.isArray(r.players) || r.players.length !== s.players.length || !Array.isArray(r.cells) || r.cells.length !== s.cells.length) fail('That snapshot does not belong to this match.');
+      const keep = s.rev; Object.keys(s).forEach(k => delete s[k]); Object.assign(s, clone(r)); s.rev = keep; log(s, -1, '[dev] The last change was undone.'); break;
+    }
+    case 'loot': {
+      if (a.heart) { s.heartLoot = {}; for (const k in (a.loot || {})) if (CARDS[k]) { const v = Math.max(0, Math.min(99, Math.floor(+a.loot[k] || 0))); if (v) s.heartLoot[k] = v; } log(s, -1, '[dev] The Heart loot was changed.'); break; }
+      if (!Number.isInteger(a.idx) || a.idx < 0 || a.idx >= s.cells.length) fail('Bad square.');
+      const c = s.cells[a.idx]; if (c.ht) fail('Use the Heart option for the Heart.'); if (c.hm !== undefined) fail('A home square holds no loot.');
+      const l = {}; for (const k in (a.loot || {})) if (CARDS[k]) { const v = Math.max(0, Math.min(99, Math.floor(+a.loot[k] || 0))); if (v) l[k] = v; }
+      c.l = l; break;
+    }
+    case 'event': { if (!EVENTS[a.id]) fail('Unknown event.'); applyEvent(s, a.id); log(s, -1, `[dev] Event: ${EVENTS[a.id].n}.`); break; }
+    case 'skipn': { if (!okSeat(a.seat)) fail('Pick a player.'); s.players[a.seat].skipNext = Math.max(0, Math.min(9, (s.players[a.seat].skipNext || 0) + Math.floor(+a.n || 0))); log(s, -1, `[dev] ${s.players[a.seat].name} will skip ${s.players[a.seat].skipNext} turn(s).`); break; }
+    case 'bonus': { if (!okSeat(a.seat)) fail('Pick a player.'); const p = s.players[a.seat]; p.bonus = Math.max(-999, Math.min(999, (p.bonus || 0) + Math.floor(+a.n || 0))); log(s, -1, `[dev] ${p.name} now has ${p.bonus} bonus points.`); break; }
+    case 'kick': { if (!okSeat(a.seat)) fail('Pick a player.'); if (s.phase !== 'playing') fail('The game is over.'); forfeitSeat(s, a.seat); break; }
+    case 'rules': {
+      const ids = (Array.isArray(a.rules) ? a.rules : []).filter(k => RULES[k] && k !== 'draft'); s.settings.rules = ids;
+      if (ids.includes('goals') && !s.goals) { const g = Object.keys(GOALS); s.goals = g.slice(0, 3).map(id => ({ id, pts: GOALS[id].pts })); }
+      log(s, -1, '[dev] House rules: ' + (ids.map(k => RULES[k].n).join(', ') || 'none') + '.'); break;
+    }
     default: fail('Unknown dev action.');
   }
   s.dev = true; delete s.acts; s.rev++; s.t = Date.now();
@@ -1382,7 +1459,7 @@ function ratingResults(s) {
   });
 }
 
-return { initOf, replay, replayStep, devAct, tryDev, CARDS, MINERALS, TRADEABLE, RECIPES, START_HAND, TIERS, STALL_MS, stallMs, friend, bountyLeader, EVENTS, GOALS, goalTarget, RULES, ruleList, ruleCode, parseRuleCode, setRng, createGame, act, tryAct, forceAdvance, timeUp, who, claimable, attackable, nbrs, heartCells, autoPay, checkPay, treasure, total, territory, owned, hasDef, tierOf, ratingResults, lootText, clone };
+return { initOf, replay, replayStep, devAct, tryDev, CARDS, MINERALS, TRADEABLE, RECIPES, START_HAND, TIERS, STALL_MS, stallMs, friend, cellName, heartName, bountyLeader, EVENTS, GOALS, goalTarget, RULES, ruleList, ruleCode, parseRuleCode, setRng, createGame, act, tryAct, forceAdvance, timeUp, who, claimable, attackable, nbrs, heartCells, autoPay, checkPay, treasure, total, territory, owned, hasDef, tierOf, ratingResults, lootText, clone };
 })();
 if (typeof module !== 'undefined') module.exports = RECO;
 /* ===== RECOMPASSED computer players =====
@@ -1491,6 +1568,10 @@ function candidates(s, seat, f, Z) {
 
 function pendingChoice(s, seat, P, rnd) {
   const pd = s.pending, D = s.players[seat].deck, f = futureFactor(s);
+  if (pd.kind === 'draft') {
+    const ks = pd.options.slice().sort((a, b) => cardW(b, 1 + f) - cardW(a, 1 + f) || (a < b ? -1 : 1));
+    return { action: { type: 'draft', card: rnd() < 0.15 ? ks[Math.min(1, ks.length - 1)] : ks[0] }, why: 'Take the most useful card on offer.' };
+  }
   if (pd.kind === 'give') {
     const ks = Object.keys(D).sort((a, b) => cardW(a, f) - cardW(b, f) || (a < b ? -1 : 1));
     return { action: { type: 'give', card: ks[0] }, why: 'Hand over the least valuable card.' };
@@ -1514,7 +1595,7 @@ function pendingChoice(s, seat, P, rnd) {
 function describe(s, seat, a) {
   const C = R.CARDS;
   switch (a.type) {
-    case 'claim': { const c = s.cells[a.idx]; return `Claim the highlighted square${c.ht ? ' (the Heart)' : c.l && Object.keys(c.l).length ? ' (' + R.lootText(c.l) + ')' : ''}.`; }
+    case 'claim': { const c = s.cells[a.idx]; return `Claim ${cellName(s, a.idx)}${c.ht ? '' : c.l && Object.keys(c.l).length ? ' (' + R.lootText(c.l) + ')' : ''}.`; }
     case 'pass': return 'Nothing is clearly worth it right now. Passing is fine.';
     case 'source': return `Play ${C[a.card].n} for more cards.`;
     case 'forge': return `Forge a ${R.RECIPES[a.recipe].n}.`;
@@ -1523,7 +1604,7 @@ function describe(s, seat, a) {
       if (a.card === 'skip') return `Use Skip on ${s.players[a.target].name}. It is free, so you also get to act this turn.`;
       if (a.card === 'doubletake') return 'Use Double Take on yourself. It is free and gives you a second turn later.';
       if (a.card === 'armygambit') return `Army Gambit on ${s.players[a.target].name}: a coin flip for 2 of their cards.`;
-      return `Play ${c.n} on the highlighted square.`;
+      return `Play ${c.n} on ${cellName(s, a.idx)}.`;
     }
   }
   return 'Make a move.';
@@ -1543,9 +1624,9 @@ function adviceText(s, seat, a) {
     case 'give': return `Hand over ${C[a.card] ? C[a.card].n : 'a card'}.`;
     case 'pick': return 'Take the richest square.';
   }
-  return describe(s, seat, a).replace('the highlighted square', 'the square at ' + cellName(s, a.idx)).replace('on the highlighted square', 'on ' + cellName(s, a.idx));
+  return describe(s, seat, a).replace('the highlighted square', cellName(s, a.idx)).replace('on the highlighted square', 'on ' + cellName(s, a.idx));
 }
-const cellName = (s, i) => (i == null || i < 0) ? 'that square' : 'row ' + (Math.floor(i / s.N) + 1) + ', column ' + (i % s.N + 1);
+const cellName = (s, i) => (i == null || i < 0) ? 'that square' : s.cells[i] && s.cells[i].ht ? 'the Heart (' + R.heartName(s.N) + ')' : R.cellName(s.N, i);
 /* a few plain reasons for a move, read straight off the position */
 function reasonsFor(s, seat, a, v) {
   const C = R.CARDS, out = [];
@@ -1571,22 +1652,98 @@ function reasonsFor(s, seat, a, v) {
   if (typeof v === 'number' && a.type !== 'pass') out.push((v >= 0 ? 'The position scores about +' : 'The position scores about ') + v.toFixed(1) + ' compared with passing.');
   return out;
 }
-const gradeOf = gap => gap <= 0.15 ? 'best' : gap <= 1 ? 'good' : gap <= 2.5 ? 'inaccurate' : 'mistake';
-/* How good was action a, played by seat in state s? opts.f overrides the "turns left" factor (replays of timed games). */
-function review(s, seat, a, opts) {
-  const f = (opts && opts.f) || futureFactor(s);
-  if (s.pending) {
-    const best = pendingChoice(s, seat, NEUTRAL, () => 0.5), same = keyOf(best.action) === keyOf(a);
-    return { kind: 'pending', grade: same ? 'best' : 'good', gap: 0, rank: same ? 1 : 2, of: 0, best: { a: best.action, text: short(adviceText(s, seat, best.action)) }, mine: { a, text: short(adviceText(s, seat, a)) }, alts: [], bullets: [best.why] };
-  }
-  const cs = candidates(s, seat, f, NEUTRAL).sort((x, y) => y.v - x.v), k = keyOf(a);
-  let mine = cs.find(c => keyOf(c.a) === k), v;
-  if (mine) v = mine.v;
-  else { try { const r = R.act(s, seat, a); v = score(r, seat, f) - score(s, seat, f); } catch (e) { v = -9; } }
-  const best = cs[0], gap = Math.max(0, best.v - v), rank = 1 + cs.filter(c => c.v > v + 1e-9 && keyOf(c.a) !== k).length;
-  const alts = cs.filter(c => keyOf(c.a) !== k).slice(0, 3).map(c => ({ text: short(adviceText(s, seat, c.a)), v: c.v }));
-  return { kind: 'turn', grade: gradeOf(gap), gap, v, rank, of: cs.length, best: { a: best.a, v: best.v, text: short(adviceText(s, seat, best.a)) }, mine: { a, v, text: short(adviceText(s, seat, a)) }, alts, bullets: reasonsFor(s, seat, a, v) };
+/* Grades. A move is compared with the best alternative of the same kind (turn-ending moves with turn-ending moves, free cards with free cards),
+   after looking one reply ahead: a move that hands the next player a strong answer is marked down by about what that answer is worth. How
+   much a gap matters depends on what was at stake, so losing 2 points of a 6 point turn is milder than losing 2 of a 1 point turn. */
+const REPLY_W = 0.75, LOOK = 4;
+function gradeOf(gap, bestV, onlyMove) {
+  if (gap <= 0.2) return onlyMove ? 'great' : 'best';
+  const rel = gap / (1 + 0.25 * Math.max(0, bestV));
+  return rel <= 0.6 ? 'good' : rel <= 1.4 ? 'inaccurate' : rel <= 3 ? 'mistake' : 'blunder';
 }
+/* how strong is the next player's best answer after this move? (0 when there is no answer worth speaking of) */
+function replyOf(s, seat, a, f) {
+  let r; try { r = R.act(s, seat, a); } catch (e) { return { r: null, pen: 0 }; }
+  if (r.phase !== 'playing' || r.pending) return { r, pen: 0 };
+  const nxt = R.who(r); if (nxt == null || nxt < 0 || R.friend(r, nxt, seat)) return { r, pen: 0 };
+  const best = candidates(r, nxt, f, NEUTRAL).filter(c => !c.free).sort((x, y) => y.v - x.v)[0];
+  return { r, pen: best ? Math.max(0, best.v) * REPLY_W : 0, reply: best, nxt };
+}
+function pendingOptions(s, seat) {
+  const pd = s.pending, D = s.players[seat].deck, out = [];
+  if (pd.kind === 'draft') pd.options.forEach(k => out.push({ type: 'draft', card: k }));
+  else if (pd.kind === 'give') Object.keys(D).forEach(k => out.push({ type: 'give', card: k }));
+  else if (pd.kind === 'pick') pd.options.forEach(i => out.push({ type: 'pick', idx: i }));
+  else ['allow', 'tank', 'reflect'].forEach(c => out.push({ type: 'respond', choice: c }));
+  return out;
+}
+const lootOf = (s, i) => s.cells[i].ht ? s.heartLoot : (s.cells[i].l || {});
+const lootStr = l => Object.keys(l || {}).length ? R.lootText(l) : 'nothing';
+/* a plain sentence about why the better move was better */
+function compareText(s, seat, best, mine) {
+  if (!best || !mine || keyOf(best) === keyOf(mine)) return '';
+  const nmB = adviceText(s, seat, best).replace(/\.$/, '');
+  if (mine.type === 'claim' && best.type === 'claim') {
+    const lb = lootOf(s, best.idx), lm = lootOf(s, mine.idx);
+    return `${cellName(s, best.idx)} holds ${lootStr(lb)}, while ${cellName(s, mine.idx)} holds ${lootStr(lm)}.`;
+  }
+  if (mine.type === 'pass') return 'Passing wastes the turn; ' + nmB.charAt(0).toLowerCase() + nmB.slice(1) + ' would have improved your position.';
+  if (best.type === 'pass') return 'That move cost more than it gained. Passing would have kept your cards for a better moment.';
+  if (mine.type === 'claim' && best.type === 'play') return 'An attack was available that gains more than a plain claim.';
+  if (mine.type === 'play' && best.type === 'claim') return 'The attack was not worth the cards it used; claiming was cheaper.';
+  if (mine.type === 'forge' && best.type !== 'forge') return 'Forging used up minerals that were worth more as they were.';
+  return 'The other move left you in a better position.';
+}
+/* How good was action a, played by seat in state s? opts.f overrides the "turns left" factor (replays of timed games). */
+function reviewCore(s, seat, a, opts) {
+  const f = (opts && opts.f) || futureFactor(s), k = keyOf(a);
+  if (s.pending) {
+    const base = score(s, seat, f), os = pendingOptions(s, seat).map(o => { let r = null; try { r = R.act(s, seat, o); } catch (e) {} return r ? { a: o, v: score(r, seat, f) - base } : null; }).filter(Boolean).sort((x, y) => y.v - x.v);
+    if (!os.length) return { kind: 'pending', grade: 'good', gap: 0, rank: 1, of: 0, best: { a, text: short(adviceText(s, seat, a)) }, mine: { a, text: short(adviceText(s, seat, a)) }, alts: [], bullets: [] };
+    const mine = os.find(x => keyOf(x.a) === k) || { a, v: -9 }, best = os[0], gap = Math.max(0, best.v - mine.v), second = os.find(x => keyOf(x.a) !== keyOf(best.a));
+    const grade = gradeOf(gap, best.v, os.length > 1 && best.v - (second ? second.v : 0) >= 2.5 && gap <= 0.2);
+    const bullets = [];
+    if (gap > 0.2) bullets.push(s.pending.kind === 'react' ? (best.a.choice === 'allow' ? 'Defending cost more than the attack did, so letting it through was cheaper.' : 'Defending was worth the card: the attack would have cost more than the defence.') : best.a.type === 'pick' ? lootStr(lootOf(s, best.a.idx)) + ' on ' + cellName(s, best.a.idx) + ' was the richest choice.' : 'Handing over a cheaper card would have cost you less.');
+    else bullets.push(s.pending.kind === 'react' ? 'That was the cheapest way to deal with the attack.' : 'That was the best choice among the options.');
+    return { kind: 'pending', grade, gap, rank: 1 + os.filter(x => x.v > mine.v + 1e-9).length, of: os.length, v: mine.v, best: { a: best.a, v: best.v, text: short(adviceText(s, seat, best.a)) }, mine: { a, v: mine.v, text: short(adviceText(s, seat, a)) }, alts: [], bullets };
+  }
+  const all = candidates(s, seat, f, NEUTRAL), free = all.filter(c => c.free), turn = all.filter(c => !c.free);
+  let mine = all.find(c => keyOf(c.a) === k), v;
+  if (mine) v = mine.v; else { try { const r = R.act(s, seat, a); v = score(r, seat, f) - score(s, seat, f); } catch (e) { v = -9; } }
+  const isFree = (mine ? mine.free : (a.type === 'play' && (a.card === 'skip' || a.card === 'doubletake')));
+  if (isFree) {
+    // a free card does not use the turn, so it is only compared with the other free cards and with simply keeping it
+    const bestF = free.slice().sort((x, y) => y.v - x.v)[0], bv = Math.max(0, bestF ? bestF.v : 0), gap = Math.max(0, bv - v);
+    const bestIsHold = !bestF || bestF.v <= 0, bestA = bestIsHold ? null : bestF.a;
+    const bullets = reasonsFor(s, seat, a, v).filter(x => !/compared with passing/.test(x));
+    if (gap > 0.2) bullets.push(bestIsHold ? 'It was better to hold the card: using it now gains less than it is worth later.' : 'Another free card was worth more right now.');
+    return { kind: 'turn', free: true, grade: gradeOf(gap, bv, false), gap, v, rank: 1 + free.filter(c => c.v > v + 1e-9 && keyOf(c.a) !== k).length, of: free.length + 1, best: { a: bestA, v: bv, text: bestIsHold ? 'Keep the card for later.' : short(adviceText(s, seat, bestA)) }, mine: { a, v, text: short(adviceText(s, seat, a)) }, alts: [], bullets };
+  }
+  // turn-ending moves: look one reply ahead for the strongest few and for the move that was played
+  const ranked = turn.slice().sort((x, y) => y.v - x.v), pool = ranked.slice(0, LOOK);
+  if (mine && !pool.includes(mine)) pool.push(mine);
+  const look = new Map(); let sum = 0;
+  pool.forEach(c => { const rr = replyOf(s, seat, c.a, f); look.set(keyOf(c.a), rr); sum += rr.pen; });
+  let myReply = look.get(k); if (!myReply) { myReply = replyOf(s, seat, a, f); }
+  const avgPen = pool.length ? sum / pool.length : 0, adj = c => c.v - (look.has(keyOf(c.a)) ? look.get(keyOf(c.a)).pen : avgPen);
+  const myAdj = (mine ? adj(mine) : v - myReply.pen);
+  const rk = ranked.map(c => ({ c, v2: adj(c) })).sort((x, y) => y.v2 - x.v2), best = rk[0] || { c: { a: { type: 'pass' }, v: 0 }, v2: 0 };
+  const gap = Math.max(0, best.v2 - myAdj), alt1 = rk.find(x => keyOf(x.c.a) !== keyOf(best.c.a)), greedy = ranked[0];
+  // "great": the best move, and one the plain one-step rating would have missed
+  const deeper = !!greedy && keyOf(greedy.a) !== k && myAdj - adj(greedy) >= 1;
+  const grade = gradeOf(gap, best.v2, deeper && gap <= 0.2), rank = 1 + rk.filter(x => x.v2 > myAdj + 1e-9 && keyOf(x.c.a) !== k).length;
+  const alts = rk.filter(x => keyOf(x.c.a) !== k).slice(0, 3).map(x => ({ text: short(adviceText(s, seat, x.c.a)), v: x.v2 }));
+  const bullets = reasonsFor(s, seat, a, v).filter(x => !/compared with passing/.test(x));
+  const bestReply = look.get(keyOf(best.c.a));
+  if (gap > 0.2) {
+    const cmp = compareText(s, seat, best.c.a, a); if (cmp) bullets.push(cmp);
+    if (myReply.pen - (bestReply ? bestReply.pen : 0) >= 1 && myReply.reply) bullets.push(`It also leaves ${pName(s, myReply.nxt)} a strong reply: ${short(adviceText(myReply.r, myReply.nxt, myReply.reply.a)).replace(/\.$/, '')}.`);
+  } else if (grade === 'great') bullets.push('The obvious-looking move was weaker once the reply is counted. This one looks a step further ahead.');
+  else if (typeof v === 'number') bullets.push('Nothing else available scored better, even looking one reply ahead.');
+  return { kind: 'turn', grade, gap, v, rank, of: ranked.length, best: { a: best.c.a, v: best.v2, text: short(adviceText(s, seat, best.c.a)) }, mine: { a, v, text: short(adviceText(s, seat, a)) }, alts, bullets };
+}
+const VERDICT = { great: 'A step ahead of the obvious move.', best: 'The strongest move available.', good: 'Solid. Close to the best option.', inaccurate: 'Slightly off. A better option was there.', mistake: 'This gave up real value.', blunder: 'A costly error.' };
+function review(s, seat, a, opts) { if (s.pending && s.pending.kind === 'draft') return { kind: 'meta', grade: 'good', gap: 0, bullets: [] }; const r = reviewCore(s, seat, a, opts); r.bullets = [VERDICT[r.grade]].concat(r.bullets || []); return r; }
 /* Why did this computer play a? Rank it among that computer's own ratings. */
 function whyBot(s, seat, a, who, opts) {
   const P = typeof who === 'object' && who ? who : byId(who), f = (opts && opts.f) || futureFactor(s);
@@ -1620,7 +1777,7 @@ function choose(s, seat, who = 'onyx', rnd = Math.random) {
 /* a hint for a human is just the best move, with no mistakes mixed in */
 const suggest = (s, seat) => choose(s, seat, { rand: 0, second: 0, third: 0, allow: 0, agg: 0, land: 0, cards: 0 }, () => 0.5);
 
-return { choose, suggest, describe, review, whyBot, futureFactor, ROSTER, CUSTOM, byId };
+return { choose, suggest, describe, review, whyBot, gradeOf, futureFactor, ROSTER, CUSTOM, byId };
 })();
 if (typeof module !== 'undefined') module.exports = BOT;
 /* ===== preferences + synthesized sound (no audio files; everything is made with WebAudio) ===== */
@@ -1870,7 +2027,98 @@ const SPR = (() => {
   const scene = (rows, pal, cls) => `<svg class="${cls}" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${paths(rows, pal)}</svg>`;
   const CLOUD = ['......wwwww.......', '....wwwwwwwww..ww.', '..wwwwwwwwwwwwwwww', '.wwwwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwwwwb', 'bbbbbbbbbbbbbbbbbb'];
   const cloud = cls => scene(CLOUD, { w: '#eef5ff', b: '#a9c4ee' }, cls);
-  return { px, cloud, ids: Object.keys(DEFS), DEFS, compile, paths };
+
+  /* home screen scenery: small dragons in the sky, creatures in the sea */
+  const DRAGON_UP = [
+'..mm................',
+'...mmm..............',
+'....mmmm.......h....',
+'.....mnmmm....hp....',
+'......mnnmm.pppp....',
+'pp....pppppppppppkp.',
+'.ppp.pllllllllpppppf',
+'...pppp.dd..dd.ppp..',
+'........d....d......',
+'....................'];
+  const DRAGON_DN = [
+'....................',
+'....................',
+'.................h..',
+'................hp..',
+'.......ppppp..pppp..',
+'pp....pppppppppppkp.',
+'.ppp.pllllllllpppppf',
+'...pppp.dd..dd.ppp..',
+'.......mdm..md......',
+'......mnmm.mnm......'];
+  const FISH = ['.....yyy....',
+'..yyyyyyyy.y',
+'.yyyywyyyyyy',
+'yyyyyyyyyyy.',
+'.yyyyyyyyy.y',
+'...yy.yy....'];
+  const FISH2 = ['....yyyy....',
+'.yyyyyyyyy.y',
+'yyyywyyyyyyy',
+'.yyyyyyyyyyy',
+'..yyyyyyyy.y',
+'....yy......'];
+  const WHALE = [
+'..............bb.......b..',
+'.....bbbbbbb..bb.....bbb.',
+'..bbbbbbbbbbbbbbbbbbbbbb.',
+'.bbbbbbbbbbbbbbbbbbbbbbb.',
+'bbkbbbbbbbbbbbbbbbbbbbb..',
+'bbbbbbbbbbbbbbbbbbbbbb...',
+'bwwwwwwwwwwwwwwwwwbbb....',
+'.wwwwwwwwwwwwwwwwwb......',
+'..wwwwwwwwwwwwwww........'];
+  const JELLY = [
+'..bbbbbb..',
+'.bbbbbbbb.',
+'bbbwbbbbbb',
+'bbbbbbbbbb',
+'bwbwbwbwbw',
+'.b.b.b.b.b',
+'b.b.b.b.b.',
+'.b.b.b.b.b'];
+  const SERP = [
+'...................gg..',
+'..................gggg.',
+'.......gg........ggkgg.',
+'..gg..gggg......gggggg.',
+'.gggg.gggggg...gggggfff',
+'ggggggggggggggggggg....',
+'.gg.gggg.ggggggg.......',
+'....gg....gggg.........'];
+  const TURTLE = [
+'....gggggg......',
+'..gggsgsggg..gg.',
+'.gggsgggsggggggg',
+'gggggggggggggkgg',
+'.gg.gggggg.gg.gg',
+'....gg..gg....g.'];
+  const CLOUD2 = ['.....wwww.........', '...wwwwwwww.wwww...', '.wwwwwwwwwwwwwwwww.', 'wwwwwwwwwwwwwwwwwww', 'bbbbbbbbbbbbbbbbbbb'];
+  const CLOUD3 = ['..ww....', '.wwwww..', 'wwwwwwww', 'bbbbbbbb'];
+  const PD = { p: '#ff5c93', d: '#b02a66', l: '#ffd0e2', m: '#ffd35a', n: '#e0a22c', h: '#fff4b8', k: '#0b1124', f: '#ff9a3c' };
+  const PC = { p: '#47e0f2', d: '#1c8fb0', l: '#cdf7ff', m: '#b9a2ff', n: '#7a5fe0', h: '#fff4b8', k: '#0b1124', f: '#ff9a3c' };
+  const PG = { p: '#7dee9a', d: '#2f9a5a', l: '#e2ffd0', m: '#ffb86b', n: '#e0803c', h: '#fff4b8', k: '#0b1124', f: '#ff9a3c' };
+  const wrap = (svgs, cls, st) => `<span class="cr ${cls}" style="${st}">${svgs}</span>`;
+  const dragon = (pal, cls, st) => wrap(scene(DRAGON_UP, pal, 'cs fa') + scene(DRAGON_DN, pal, 'cs fb'), 'drg ' + cls, st);
+  const crit = (rows, pal, cls, st) => wrap(scene(rows, pal, 'cs'), cls, st);
+  /* tops are in px so the scenery sits the same on every screen; the sea ones are measured from the waterline */
+  const skyScene = () => [
+    ['', 'c1', 'top:14px;--s:210s;--d:-40s;width:150px'], ['', 'c2', 'top:70px;width:96px;opacity:.7;--s:130s;--d:-90s'], ['2', 'c3', 'top:34px;width:118px;opacity:.85;--s:170s;--d:-120s'],
+    ['3', 'c4', 'top:112px;width:64px;opacity:.6;--s:100s;--d:-20s'], ['2', 'c5', 'top:150px;width:100px;opacity:.5;--s:190s;--d:-150s'],
+  ].map(([k, c, st]) => wrap(scene(k === '' ? CLOUD : k === '2' ? CLOUD2 : CLOUD3, { w: '#eef5ff', b: '#a9c4ee' }, 'cs'), 'cld ' + c, st)).join('')
+    + dragon(PD, 'dr1', 'top:40px;width:92px;--s:46s;--d:-8s') + dragon(PC, 'dr2', 'top:104px;width:70px;--s:62s;--d:-30s') + dragon(PG, 'dr3', 'top:12px;width:48px;--s:80s;--d:-55s');
+  const seaScene = () =>
+    crit(FISH, { y: '#ffd35a', w: '#fff' }, 'swim sw1', 'top:6px;width:44px;--s:38s;--d:-6s') + crit(FISH2, { y: '#ff8a4a', w: '#fff' }, 'swim sw2 rev', 'top:44px;width:38px;--s:50s;--d:-22s')
+    + crit(WHALE, { b: '#5e86d6', w: '#cfe0ff', k: '#0b1124' }, 'swim sw3', 'bottom:12px;width:150px;opacity:.8;--s:120s;--d:-50s') + crit(JELLY, { b: '#d78bff', w: '#fff' }, 'swim sw4 jel', 'top:10px;width:34px;opacity:.85;--s:90s;--d:-30s')
+    + crit(SERP, { g: '#3fd7a0', k: '#0b1124', f: '#ff5c93' }, 'swim sw5 rev', 'bottom:44px;width:110px;opacity:.75;--s:100s;--d:-70s') + crit(TURTLE, { g: '#4fbf6a', s: '#2c8a4a', k: '#0b1124' }, 'swim sw6', 'bottom:8px;width:70px;opacity:.75;--s:110s;--d:-15s')
+    + crit(FISH, { y: '#46dcf0', w: '#fff' }, 'swim sw7 rev', 'top:560px;width:30px;opacity:.6;--s:60s;--d:-40s') + crit(FISH2, { y: '#ff5c93', w: '#fff' }, 'swim sw8', 'top:720px;width:36px;opacity:.5;--s:70s;--d:-12s')
+    + crit(JELLY, { b: '#7fe3ff', w: '#fff' }, 'swim sw9 jel', 'top:640px;width:30px;opacity:.55;--s:140s;--d:-80s');
+  return { px, cloud, skyScene, seaScene, ids: Object.keys(DEFS), DEFS, compile, paths };
 })();
 if (typeof module !== 'undefined') module.exports = SPR;
 /* ===== app core ===== */
@@ -2352,9 +2600,9 @@ function menuView() {
     : signed && p.activeGame ? ['resume', 'Resume match', 'Table ' + p.activeGame] : null;
   const item = (act, v, ico, label, sub, cls = '', dis = false) => `<button class="mbtn ${cls}" data-act="${act}" ${v ? `data-v="${v}"` : ''} ${dis ? 'disabled' : ''}><span class="mico">${icon(ico, '')}</span><span class="mtx"><b>${label}</b><span>${sub}</span></span><span class="marr" aria-hidden="true"></span></button>`;
   const first = !S.ui.menuRolled; if (first) { S.ui.menuRolled = true; setTimeout(rollMenuDie, 350); }
-  return `<section class="menu"><div class="sky">${SPR.cloud('cloud c1')}${SPR.cloud('cloud c2')}</div>
-  <div class="menu-in">${S.pendingJoin ? `<div class="note invite" role="status">You are invited to table <b class="mono">${esc(S.pendingJoin)}</b>. ${signed ? 'Joining now…' : online ? 'Sign in to join it.' : 'Open the shared link to play online.'}</div>` : ''}<div class="menu-title"><span class="pill">${online ? 'Online multiplayer' : 'Offline copy'}</span><h1 class="logotype">RECOMPASSED</h1><div class="tag">Claim the ground. Hoard the minerals.</div>
-    <button class="menu-die" data-act="menudie" aria-label="Roll the die">${dieHTML(5)}<span class="xs mono">Tap to roll</span></button></div>
+  return `<section class="menu"><div class="mh"><div class="sky">${SPR.skyScene()}</div><div class="mh-in"><span class="pill">${online ? 'Online multiplayer' : 'Offline copy'}</span><h1 class="logotype big">RECOMPASSED</h1><div class="tag">Claim the ground. Hoard the minerals.</div>
+    <button class="menu-die" data-act="menudie" aria-label="Roll the die">${dieHTML(5)}<span class="xs mono">Tap to roll</span></button></div><div class="waves" aria-hidden="true"></div></div>
+  <div class="mb"><div class="sea">${SPR.seaScene()}</div><div class="menu-in">${S.pendingJoin ? `<div class="note invite" role="status">You are invited to table <b class="mono">${esc(S.pendingJoin)}</b>. ${signed ? 'Joining now…' : online ? 'Sign in to join it.' : 'Open the shared link to play online.'}</div>` : ''}
   <nav class="mlist" aria-label="Main menu">
     <div class="mgroup"><div class="mhead">Play</div><div class="mgrid">
     ${resume ? item(resume[0], '', 'compass', resume[1], resume[2], 'pri wide') : ''}
@@ -2384,7 +2632,7 @@ function menuView() {
     ${signed && canAdm() ? item('nav', 'admin', 'forge', S.dev ? 'Developer' : 'Moderation', S.dev ? 'Players, bans, reports, badges' : 'Reports, mutes, suspensions') : ''}
     </div></div>
     <div class="row" style="gap:8px;margin-top:4px"><button class="btn sm ghost" data-act="settings">Settings</button>${signed ? '<button class="btn sm ghost" data-act="askout">Sign out</button>' : ''}</div>
-  </nav></div></section>`;
+  </nav></div></div></section>`;
 }
 
 function homeQuick(readOnly) {
@@ -2406,12 +2654,12 @@ function homeView() {
   const slowP = p && !S.noAccount ? slowPanelHTML() : '';
   const compact = p && !S.noAccount && (p.games || 0) >= 3;
   const welcome = compact ? `<section class="panel row" style="margin-top:8px;gap:14px;align-items:center">${avatar(p.av, 48)}<div class="grow"><div class="eyebrow">Welcome back</div><h2 style="margin:0">${esc(p.name)}</h2></div><div class="row" style="gap:10px">${tierBadge(p.elo)}<span class="mono">${p.elo} Elo</span></div></section>` : '';
-  return `${welcome}${compact ? '' : `<section class="hero"><div class="sky">${SPR.cloud('cloud c1')}${SPR.cloud('cloud c2')}</div>
-  <div class="hero-in"><div class="hero-txt"><span class="pill">Online multiplayer</span><h1 class="logotype">RECOMPASSED</h1><div class="tag">Claim the ground. Hoard the minerals.</div>
+  return `${welcome}${compact ? '' : `<section class="hero"><div class="hh"><div class="sky">${SPR.skyScene()}</div>
+  <div class="hero-in"><div class="hero-art">${icon('compass', 'big-spr')}<span class="fl f1">${icon('diamond', '')}</span><span class="fl f2">${icon('ember', '')}</span><span class="fl f3">${icon('gold', '')}</span><span class="fl f4">${icon('platinum', '')}</span></div><div class="hero-txt"><span class="pill">Online multiplayer</span><h1 class="logotype big">RECOMPASSED</h1><div class="tag">Claim the ground. Hoard the minerals.</div>
   <p>Take squares, play your cards, forge something rare. When the last round ends, the biggest pile of minerals wins.</p>
-  <div class="row cta"><button class="btn pri" data-act="nav" data-v="create" ${readOnly ? 'disabled' : ''}>Host a table</button><button class="btn" data-act="nav" data-v="localsetup">Pass &amp; play</button><button class="btn ghost" data-act="nav" data-v="rules">How it works</button></div></div>
-  <div class="hero-art">${icon('compass', 'big-spr')}<span class="fl f1">${icon('diamond', '')}</span><span class="fl f2">${icon('ember', '')}</span><span class="fl f3">${icon('gold', '')}</span><span class="fl f4">${icon('platinum', '')}</span></div></div>
-  <div class="hero-stats"><span>2 to 4 players</span><span>6, 8 or 12 boards</span><span>Rarer cards glow</span></div></section>`}
+  <div class="row cta"><button class="btn pri" data-act="nav" data-v="create" ${readOnly ? 'disabled' : ''}>Host a table</button><button class="btn" data-act="nav" data-v="localsetup">Pass &amp; play</button><button class="btn ghost" data-act="nav" data-v="rules">How it works</button></div></div></div><div class="waves" aria-hidden="true"></div></div>
+  <div class="hs"><div class="sea">${SPR.seaScene()}</div>
+  <div class="hero-stats"><span>2 to 4 players</span><span>6, 8 or 12 boards</span><span>Rarer cards glow</span></div></div></section>`}
   ${readOnly ? '<div class="note" style="margin-top:16px">You have view-only access to this page, so you can browse the ladder but not host or join online tables. Ask the owner for Contributor access.</div>' : ''}
   ${resume}${slowP}
   ${p && !S.noAccount ? homeQuick(readOnly) : ''}
@@ -2762,6 +3010,17 @@ async function devRun(a, quiet) {
   S.busy = false; S.ui.hint = null; if (!quiet) S.ui.devNote = Date.now(); render(); return true;
 }
 const CARD_GROUPS = [['Minerals', ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'ember', 'enlightened']], ['Source cards', ['basicdeck', 'raredeck', 'mineattack']], ['Attack', ['invasion', 'heightinvasion', 'armygambit', 'fakeout']], ['Defense', ['tanked', 'backsplash']], ['Ability', ['skip', 'doubletake', 'reveal', 'forge', 'enlightener']]];
+const DEV_LOOT = { rich: { gold: 2, platinum: 1, diamond: 1 }, ember: { ember: 1, gold: 1 }, bronze: { bronze: 3 }, empty: {} };
+const DEV_LOOT_N = { rich: 'Rich (2 gold, platinum, diamond)', ember: 'Ember and gold', bronze: '3 bronze', empty: 'Empty' };
+/* Remember earlier positions of the match this page is showing, so the developer can step back. */
+function devTrack() {
+  const g = ctx(); if (!S.dev || !g || S.view !== 'game') { S.ui.devLast = null; return; }
+  const s = g.state, L = S.ui.devLast;
+  if (L && L.seed === s.seed && L.rev === s.rev) return;
+  if (L && L.seed === s.seed) { if (S.ui.devSkip) S.ui.devSkip = false; else { S.ui.devHist = (S.ui.devHist || []).concat([L.snap]).slice(-25); } } else S.ui.devHist = [];
+  S.ui.devLast = { seed: s.seed, rev: s.rev, snap: RECO.clone(s) };
+}
+function devUndo() { const h = S.ui.devHist || []; if (!h.length) { toast('Nothing to undo yet.', 'bad'); return; } const snap = h[h.length - 1]; S.ui.devSkip = true; devRun({ type: 'restore', state: snap }).then(ok => { if (ok) S.ui.devHist = h.slice(0, -1); else S.ui.devSkip = false; }); }
 function openDev() {
   const g = ctx(); if (!devOK(g)) return;
   const seat = g.seat >= 0 ? g.seat : 0;
@@ -2795,6 +3054,11 @@ function devModalHTML(m) {
     ${s.phase === 'playing' ? `<div class="col" style="gap:8px"><span class="eyebrow mu">The Heart</span><div class="row" style="gap:6px;flex-wrap:wrap">${pl.map((p, i) => `<button class="btn sm" data-act="devheart" data-i="${i}" style="border-color:${SEATCOL[i]}">${esc(p.name)}</button>`).join('')}<button class="btn sm ghost" data-act="devheart" data-i="-1">Nobody</button></div></div>
     <div class="col" style="gap:8px"><span class="eyebrow mu">Whole board</span><div class="row" style="gap:6px;flex-wrap:wrap">${pl.map((p, i) => `<button class="btn sm" data-act="devfill" data-i="${i}" style="border-color:${SEATCOL[i]}">All to ${esc(p.name)}</button>`).join('')}<button class="btn sm ghost" data-act="devfill" data-i="-1">Clear board</button></div></div>` : ''}
     ${s.settings.mode === 'rounds' && s.phase === 'playing' ? `<div class="col" style="gap:8px"><span class="eyebrow mu">Round ${s.turn.round} of ${s.settings.rounds}</span><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="devround" data-d="-1">Back 1</button><button class="btn sm" data-act="devround" data-d="1">Forward 1</button><button class="btn sm" data-act="devround" data-last="1">Jump to the last round</button><button class="btn sm" data-act="devround" data-more="5">Add 5 rounds</button></div></div>` : ''}
+    <div class="col" style="gap:8px"><span class="eyebrow mu">Undo</span><div class="row" style="gap:6px"><button class="btn sm pri" data-act="devundo" ${(S.ui.devHist || []).length ? '' : 'disabled'}>Undo last change (${(S.ui.devHist || []).length})</button></div></div>
+    ${s.phase === 'playing' ? `<div class="col" style="gap:8px"><span class="eyebrow mu">Trigger an event now</span><div class="row" style="gap:6px;flex-wrap:wrap">${Object.keys(RECO.EVENTS).map(k => `<button class="btn sm" data-act="devevent" data-id="${k}" title="${esc(RECO.EVENTS[k].d)}">${esc(RECO.EVENTS[k].n)}</button>`).join('')}</div></div>
+    <div class="col" style="gap:8px"><span class="eyebrow mu">Points, skips and removal</span>${pl.map((p, i) => `<div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><b style="color:${SEATCOL[i]};min-width:90px">${esc(p.name)}</b><span class="xs mono mu">${p.bonus || 0} bonus</span><button class="btn sm" data-act="devbonus" data-i="${i}" data-n="5">+5</button><button class="btn sm" data-act="devbonus" data-i="${i}" data-n="-5">-5</button><button class="btn sm" data-act="devskipn" data-i="${i}">Skip a turn</button><button class="btn sm warn" data-act="devkick" data-i="${i}" ${p.out ? 'disabled' : ''}>${p.out ? 'Out' : 'Remove'}</button></div>`).join('')}</div>
+    <div class="col" style="gap:8px"><span class="eyebrow mu">House rules, live</span><div class="row" style="gap:6px;flex-wrap:wrap">${Object.keys(RECO.RULES).filter(k => k !== 'draft').map(k => `<button class="btn sm ${(s.settings.rules || []).includes(k) ? 'pri' : ''}" data-act="devrule" data-id="${k}" aria-pressed="${(s.settings.rules || []).includes(k)}" title="${esc(RECO.RULES[k].d)}">${esc(RECO.RULES[k].n)}</button>`).join('')}</div></div>
+    <div class="col" style="gap:8px"><span class="eyebrow mu">Square loot (then tap squares)</span><div class="row" style="gap:6px;flex-wrap:wrap">${Object.keys(DEV_LOOT).map(k => `<button class="btn sm" data-act="devlootmode" data-k="${k}">${esc(DEV_LOOT_N[k])}</button>`).join('')}<button class="btn sm" data-act="devheartloot">Heart: big pile</button></div></div>` : ''}
     <div class="col" style="gap:8px"><span class="eyebrow mu">Match state</span><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="devcopy">Copy state as text</button><button class="btn sm" data-act="devload">Load state from the box</button></div><textarea id="devjson" rows="3" class="mono xs" placeholder="Paste a copied state here" style="width:100%"></textarea></div>
     <div class="col" style="gap:8px"><span class="eyebrow mu">See</span><div class="row" style="gap:6px"><button class="btn sm ${S.ui.devSee ? 'pri' : ''}" data-act="devsee">${S.ui.devSee ? 'Hide' : 'Show'} everyone's hands</button></div></div>
   </div></div>`;
@@ -2809,6 +3073,10 @@ function watchBarHTML(g) {
   const l = S.local; if (!l || !l.watch) return '';
   const fin = g.state.phase === 'finished';
   return `<div class="watchbar" role="group" aria-label="Watch controls">${fin ? '' : `<button class="btn sm ${l.paused ? 'pri' : ''}" data-act="wpause">${l.paused ? 'Resume' : 'Pause'}</button>`}<span class="eyebrow mu">Speed</span>${['slow', 'normal', 'fast'].map(k => `<button class="btn sm ${l.speed === k ? 'pri' : ''}" data-act="wspeed" data-v="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}<button class="btn sm ${l.showHands ? 'pri' : ''}" data-act="wshow">${l.showHands ? 'Hide' : 'Show'} hands</button>${l.paused && !fin ? '<span class="chipx hot">Paused</span>' : ''}</div>`;
+}
+function lootBannerHTML() {
+  if (!S.dev || !S.ui.devLoot) return '';
+  return `<div class="note hintbox" role="status"><b>Dev loot.</b> Tap squares to set their loot to: ${esc(DEV_LOOT_N[S.ui.devLoot])}. <button class="btn sm pri" data-act="devlootstop" style="margin-left:8px">Done</button></div>`;
 }
 function paintBannerHTML(g) {
   if (S.ui.devPaint === undefined || S.ui.devPaint === null || !S.dev) return '';
@@ -2870,12 +3138,14 @@ function rpOpen(rec, opts) {
   render(); rpScan();
 }
 const rpCtx = () => { const rp = S.rp, state = rp.states[rp.i]; return { state, actor: RECO.who(state), seat: -1, solo: false, bots: {}, botTurn: false, local: true, canAct: false, replay: true }; };
-const GRADE = { best: ['Best move', 'ok'], good: ['Good move', 'ok'], inaccurate: ['Inaccurate', 'warn'], mistake: ['Mistake', 'bad'] };
+const GRADE = { great: ['Great move', 'ok'], best: ['Best move', 'ok'], good: ['Good move', 'ok'], inaccurate: ['Inaccurate', 'warn'], mistake: ['Mistake', 'bad'], blunder: ['Blunder', 'bad'] };
+const gBest = g => g === 'great' || g === 'best', gGood = g => gBest(g) || g === 'good', gSlip = g => g === 'inaccurate' || g === 'mistake' || g === 'blunder', gBad = g => g === 'mistake' || g === 'blunder';
+const G_ACC = { great: 100, best: 100, good: 85, inaccurate: 60, mistake: 30, blunder: 0 };
 function rpReview(k) {
   const rp = S.rp; if (!rp || k < 0 || k >= rp.acts.length) return null;
   if (rp.rv[k]) return rp.rv[k];
   const e = rp.acts[k], st = rp.states[k];
-  if (!e || e[0] === 'T' || e[0] === 'F' || (e[1] && e[1].type === 'forfeit')) return rp.rv[k] = { kind: 'meta' };
+  if (!e || e[0] === 'T' || e[0] === 'F' || (e[1] && (e[1].type === 'forfeit' || e[1].type === 'draft'))) return rp.rv[k] = { kind: 'meta' };
   const seat = e[0], a = e[1], opts = st.settings.mode === 'time' ? { f: 0.6 } : undefined, bid = rp.bots[seat];
   let r; try { r = bid ? BOT.whyBot(st, seat, a, bid, opts) : BOT.review(st, seat, a, opts); } catch (err) { r = { kind: 'meta' }; }
   r.seat = seat; r.bid = bid || ''; return rp.rv[k] = r;
@@ -2890,18 +3160,18 @@ function rpScan() {
 }
 const rpSoft = () => { const el = document.getElementById('rpsum'); if (el && S.rp) el.innerHTML = rpSummaryInner(); };
 function rpSummary() {
-  const rp = S.rp, n = rp.states[0].players.length, rows = Array.from({ length: n }, () => ({ best: 0, good: 0, inaccurate: 0, mistake: 0, moves: 0 }));
+  const rp = S.rp, n = rp.states[0].players.length, rows = Array.from({ length: n }, () => ({ great: 0, best: 0, good: 0, inaccurate: 0, mistake: 0, blunder: 0, pts: 0, moves: 0 }));
   const worst = [];
-  rp.acts.forEach((e, k) => { const r = rp.rv[k]; if (!r || r.kind !== 'turn') return; const row = rows[r.seat]; row[r.grade]++; row.moves++; if (r.grade === 'mistake' || r.grade === 'inaccurate') worst.push({ k, gap: r.gap, seat: r.seat, grade: r.grade }); });
+  rp.acts.forEach((e, k) => { const r = rp.rv[k]; if (!r || r.kind !== 'turn') return; const row = rows[r.seat]; row[r.grade]++; row.pts += G_ACC[r.grade]; row.moves++; if (gSlip(r.grade)) worst.push({ k, gap: r.gap, seat: r.seat, grade: r.grade }); });
   worst.sort((a, b) => b.gap - a.gap);
   return { rows, worst: worst.slice(0, 6), done: rp.scan >= rp.acts.length };
 }
 function rpSummaryInner() {
   const rp = S.rp, sm = rpSummary(), st = rp.states[0];
-  const acc = r => r.moves ? Math.round(100 * (r.best + r.good) / r.moves) + '%' : '-';
-  return `<table class="rpt"><thead><tr><th>Player</th><th>Best</th><th>Good</th><th>Slips</th><th>Mistakes</th><th>Accuracy</th></tr></thead><tbody>${st.players.map((p, i) => `<tr><td><b style="color:${SEATCOL[i]}">${esc(p.name)}</b>${p.bot ? ' <span class="xs mu">computer</span>' : ''}</td><td>${sm.rows[i].best}</td><td>${sm.rows[i].good}</td><td>${sm.rows[i].inaccurate}</td><td>${sm.rows[i].mistake}</td><td><b>${acc(sm.rows[i])}</b></td></tr>`).join('')}</tbody></table>
+  const acc = r => r.moves ? Math.round(r.pts / r.moves) + '%' : '-';
+  return `<table class="rpt"><thead><tr><th>Player</th><th title="Great and best moves">Best</th><th>Good</th><th title="Inaccurate moves">Slips</th><th>Mistakes</th><th title="Blunders">Blunders</th><th>Accuracy</th></tr></thead><tbody>${st.players.map((p, i) => `<tr><td><b style="color:${SEATCOL[i]}">${esc(p.name)}</b>${p.bot ? ' <span class="xs mu">computer</span>' : ''}</td><td>${sm.rows[i].best + sm.rows[i].great}${sm.rows[i].great ? ` <span class="xs mu">(${sm.rows[i].great} great)</span>` : ''}</td><td>${sm.rows[i].good}</td><td>${sm.rows[i].inaccurate}</td><td>${sm.rows[i].mistake}</td><td>${sm.rows[i].blunder}</td><td><b>${acc(sm.rows[i])}</b></td></tr>`).join('')}</tbody></table>
   ${sm.done ? '' : `<div class="xs mu mono" style="margin-top:6px">Grading moves… ${rp.scan}/${rp.acts.length}</div>`}${rpPuzBtn()}${rpGhostHTML()}
-  ${sm.worst.length ? `<div class="xs mu" style="margin:10px 0 6px">Biggest swings</div><div class="col" style="gap:6px">${sm.worst.map(w => `<button class="btn sm ${w.grade === 'mistake' ? 'warn' : ''}" style="justify-content:flex-start;text-align:left" data-act="rpjump" data-k="${w.k + 1}">Move ${w.k + 1}: ${esc(st.players[w.seat].name)} (${GRADE[w.grade][0].toLowerCase()})</button>`).join('')}</div>` : (sm.done ? '<p class="xs mu" style="margin-top:8px">No big swings in this game.</p>' : '')}`;
+  ${sm.worst.length ? `<div class="xs mu" style="margin:10px 0 6px">Biggest swings</div><div class="col" style="gap:6px">${sm.worst.map(w => `<button class="btn sm ${gBad(w.grade) ? 'warn' : ''}" style="justify-content:flex-start;text-align:left" data-act="rpjump" data-k="${w.k + 1}">Move ${w.k + 1}: ${esc(st.players[w.seat].name)} (${GRADE[w.grade][0].toLowerCase()})</button>`).join('')}</div>` : (sm.done ? '<p class="xs mu" style="margin-top:8px">No big swings in this game.</p>' : '')}`;
 }
 function rpReviewHTML() {
   const rp = S.rp, k = rp.i - 1;
@@ -2917,7 +3187,7 @@ function rpReviewHTML() {
     <div class="row" style="gap:8px;flex-wrap:wrap;margin:4px 0 8px"><b style="color:${SEATCOL[r.seat]}">${name}</b><span class="rpgrade ${g[1]}">${g[0]}</span>${r.of ? `<span class="xs mu mono">#${r.rank} of ${r.of} options</span>` : ''}</div>
     ${bot && r.headline ? `<p><b>${esc(r.headline)}</b></p>` : ''}
     <p class="sm">${bot ? '' : 'Played: '}<b>${esc(r.mine.text)}</b></p>
-    ${r.grade !== 'best' && r.best ? `<p class="sm rpbetter">Stronger: <b>${esc(r.best.text)}</b>${r.gap ? ` <span class="xs mu mono">(+${r.gap.toFixed(1)})</span>` : ''}</p>` : ''}
+    ${!gBest(r.grade) && r.best ? `<p class="sm rpbetter">Stronger: <b>${esc(r.best.text)}</b>${r.gap ? ` <span class="xs mu mono">(+${r.gap.toFixed(1)})</span>` : ''}</p>` : ''}
     ${bullets.length ? `<ul class="rpbul">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</div>`;
 }
 function rpHandsHTML() {
@@ -2956,7 +3226,7 @@ function rpAutoPlay() {
 function rpJumpMistake(dir, fromStart) {
   const rp = S.rp; if (!rp) return;
   rpReview(0); const n = rp.acts.length; let k = fromStart ? 0 : rp.i;
-  for (let j = 0; j < n; j++) { k = (k + dir + n) % n; const r = rpReview(k); if (r && r.kind === 'turn' && r.grade === 'mistake') { rp.i = k + 1; return; } }
+  for (let j = 0; j < n; j++) { k = (k + dir + n) % n; const r = rpReview(k); if (r && r.kind === 'turn' && gBad(r.grade)) { rp.i = k + 1; return; } }
   for (let j = 0; j < n; j++) { const r = rpReview(j); if (r && r.kind === 'turn' && r.grade === 'inaccurate') { rp.i = j + 1; return; } }
 }
 function rpDecorate() {
@@ -3017,7 +3287,7 @@ function whyModalHTML(m) {
   <p style="margin:10px 0 6px"><b>${esc(r.headline || '')}</b></p>
   <p class="sm">It played: <b>${esc(r.mine.text)}</b></p>
   <div class="row" style="gap:8px;margin:8px 0;flex-wrap:wrap"><span class="rpgrade ${g[1]}">${g[0]}</span>${r.of ? `<span class="xs mu mono">#${r.rank} of ${r.of} options by a neutral rating</span>` : ''}</div>
-  ${r.grade !== 'best' && r.best ? `<p class="sm rpbetter">A stronger move: <b>${esc(r.best.text)}</b></p>` : ''}
+  ${!gBest(r.grade) && r.best ? `<p class="sm rpbetter">A stronger move: <b>${esc(r.best.text)}</b></p>` : ''}
   ${(r.bullets || []).length ? `<ul class="rpbul">${r.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
   <p class="xs mu" style="margin-top:10px">Computers only look at their own cards and the board, the same as you. The rating is a guess at how good the position looks afterwards, not a promise.</p>
   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="closemodal">Got it</button></div></div>`;
@@ -3553,6 +3823,7 @@ function admModalHTML(m) {
   <div class="col" style="gap:14px;margin-top:12px">
     ${full ? `<div class="col" style="gap:8px"><span class="eyebrow mu">Elo</span><div class="row" style="gap:6px;flex-wrap:wrap">${num('elo', 'Rating')}<div class="row" style="gap:4px;align-items:flex-end;flex-wrap:wrap">${[-100, -25, 25, 100].map(x => `<button class="btn sm" data-act="admelo" data-d="${x}">${x > 0 ? '+' : ''}${x}</button>`).join('')}</div></div></div>
     <div class="row" style="gap:8px;flex-wrap:wrap">${num('wins', 'Wins')}${num('losses', 'Losses')}${num('games', 'Games')}${num('best', 'Best score')}</div>
+    ${full ? '<div class="row" style="gap:6px"><button class="btn sm" data-act="admmax">Max out stats (unlocks every board theme and banner)</button></div>' : ''}
     <div class="row" style="gap:6px"><button class="btn sm" data-act="admresetstats">Reset stats and history to a fresh start</button></div>
     <div class="col" style="gap:8px"><span class="eyebrow mu">Badges</span><div class="row" style="gap:6px;flex-wrap:wrap">${BADGE_GRANT.map(b => `<button class="btn sm ${d.badges.includes(b) ? 'pri' : ''}" data-act="admbadge" data-id="${b}" aria-pressed="${d.badges.includes(b)}">${esc(BADGES[b][0])}</button>`).join('')}</div><span class="xs mu">Rank, champion, veteran and hunter badges are earned by playing and cannot be granted.</span></div>` : ''}
     <div class="col" style="gap:8px"><span class="eyebrow mu">Chat</span><label class="f"><span>Mute in chat</span><select data-adm="mute">${[[0, 'Not muted'], [3600e3, '1 hour'], [864e5, '1 day'], [7 * 864e5, '7 days'], [-1, 'Until lifted']].map(([v, l]) => `<option value="${v}" ${String(d.mute) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
@@ -3617,6 +3888,7 @@ EACT.admset = D => { if (S.modal && S.modal.type === 'adm') { S.modal.d[D.k] = p
 EACT.admelo = D => { const d = S.modal && S.modal.d; if (d) { d.elo = admInt((+d.elo || 0) + (+D.d), 0, 4000); render(); } };
 EACT.admbadge = D => { const d = S.modal && S.modal.d; if (!d) return; const i = d.badges.indexOf(D.id); if (i >= 0) d.badges.splice(i, 1); else d.badges.push(D.id); render(); };
 EACT.admresetstats = () => { const d = S.modal && S.modal.d; if (d) { Object.assign(d, { elo: 1000, wins: 0, losses: 0, games: 0, best: 0, resetHist: true }); render(); } };
+EACT.admmax = () => { const d = S.modal && S.modal.d; if (d) { Object.assign(d, { elo: Math.max(+d.elo || 0, 1800), wins: Math.max(+d.wins || 0, 100), games: Math.max(+d.games || 0, 300), best: Math.max(+d.best || 0, 200) }); render(); } };
 EACT.admsave = () => admSave();
 EACT.admpw = () => admPw();
 EINPUT.push(e => {
@@ -3877,7 +4149,7 @@ const puzLoad = () => { try { return JSON.parse(localStorage.getItem(PUZ_KEY) ||
 const puzSave = a => { try { localStorage.setItem(PUZ_KEY, JSON.stringify(a.slice(0, 30))); } catch (e) { try { localStorage.setItem(PUZ_KEY, JSON.stringify(a.slice(0, 10))); } catch (x) {} } };
 const puzDone = () => { try { return JSON.parse(localStorage.getItem(PUZ_DONE) || '{}'); } catch (e) { return {}; } };
 function puzAdd(before, seat, r, src) {
-  if (!r || r.kind !== 'turn' || (r.grade !== 'mistake' && r.grade !== 'inaccurate')) return false;
+  if (!r || r.kind !== 'turn' || !gSlip(r.grade)) return false;
   const id = 'p' + before.seed + '-' + before.rev + '-' + seat, list = puzLoad(); if (list.some(x => x.id === id)) return false;
   const st = JSON.parse(JSON.stringify(before)); delete st.acts; delete st.dev; st.log = (st.log || []).slice(-6);
   list.unshift({ id, state: st, seat, best: r.best.text, gap: +r.gap.toFixed(2), grade: r.grade, t: Date.now(), src: src || '' }); puzSave(list); return true;
@@ -3890,7 +4162,7 @@ function coachBefore(g, a) {
   setTimeout(() => {
     let r; try { r = BOT.review(before, seat, a, tm ? { f: 0.6 } : undefined); } catch (e) { r = null; }
     S.ui.mcPending--; if (!r || r.kind === 'meta') { render(); return; }
-    S.ui.mc = r; const T = (S.ui.mcTally = S.ui.mcTally || { best: 0, good: 0, inaccurate: 0, mistake: 0 }); T[r.grade]++;
+    S.ui.mc = r; const T = (S.ui.mcTally = S.ui.mcTally || { great: 0, best: 0, good: 0, inaccurate: 0, mistake: 0, blunder: 0 }); T[r.grade]++;
     S.ui.mcSaved = puzAdd(before, seat, r, (S.local ? 'a match against computers' : 'online match ' + (S.code || '')) + ', ' + new Date().toLocaleDateString());
     render();
   }, 30);
@@ -3898,11 +4170,11 @@ function coachBefore(g, a) {
 function mcBarHTML(g) {
   if (!PREF.v.mcoach || (S.local && (S.local.puzzle || S.local.tutorial))) return '';
   const r = S.ui.mc, T = S.ui.mcTally, wait = S.ui.mcPending > 0;
-  const tally = T ? `<span class="xs mono mu">${T.best} best &middot; ${T.good} good &middot; ${T.inaccurate} slips &middot; ${T.mistake} mistakes</span>` : '';
+  const tally = T ? `<span class="xs mono mu">${T.best + T.great} best &middot; ${T.good} good &middot; ${T.inaccurate} slips &middot; ${T.mistake + T.blunder} mistakes</span>` : '';
   if (!r) return `<div class="whybar"><span class="xs mu"><b>Coach is on.</b> Make a move and I will grade it.</span><button class="btn sm ghost" data-act="mcoff">Turn off</button></div>`;
   const G = GRADE[r.grade] || ['', ''];
   return `<div class="panel mcbar" role="status" aria-live="polite" style="padding:10px"><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><span class="chipx ${G[1] === 'bad' ? 'bad' : G[1] === 'warn' ? 'hot' : ''}">${wait ? 'Grading…' : esc(G[0])}</span><span class="sm grow" style="min-width:160px">${esc(r.mine ? r.mine.text : '')}</span><button class="btn sm ghost" data-act="mcoff">Turn off</button></div>
-  ${r.grade !== 'best' && r.best ? `<div class="xs" style="margin-top:6px"><b>Stronger:</b> ${esc(r.best.text)}</div>` : ''}${(r.grade === 'best' || r.grade === 'good' ? (r.bullets || []) : []).slice(0, 2).map(b => `<div class="xs mu">${esc(b)}</div>`).join('')}
+  ${!gBest(r.grade) && r.best ? `<div class="xs" style="margin-top:6px"><b>Stronger:</b> ${esc(r.best.text)}</div>` : ''}${(r.bullets || []).slice(0, 3).map(b => `<div class="xs mu">${esc(b)}</div>`).join('')}
   <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap">${tally}${S.ui.mcSaved ? '<span class="xs" style="color:var(--warn,#ffb347)">Saved as a puzzle.</span>' : ''}</div></div>`;
 }
 EACT.mcoff = () => { PREF.v.mcoach = false; PREF.save(); render(); };
@@ -3915,7 +4187,7 @@ async function puzzleSubmit(g, a) {
   const id = S.local.puzzle, list = puzLoad(), p = list.find(x => x.id === id);
   const r = RECO.tryAct(g.state, g.actor, a); if (r.error) { toast(r.error, 'bad'); return false; }
   let rv; try { rv = BOT.review(g.state, g.actor, a, g.state.settings.mode === 'time' ? { f: 0.6 } : undefined); } catch (e) { rv = null; }
-  const ok = !!rv && (rv.grade === 'best' || rv.grade === 'good');
+  const ok = !!rv && gGood(rv.grade);
   const dn = puzDone(), first = ok && !dn[id];
   if (ok) { dn[id] = Date.now(); try { localStorage.setItem(PUZ_DONE, JSON.stringify(dn)); } catch (e) {} if (first && S.profile && S.db && !S.noAccount) { const n = (S.profile.puzSolved || 0) + 1; S.profile = { ...S.profile, puzSolved: n }; S.db.doc('profiles/' + S.uid).update({ puzSolved: n }).catch(() => {}); } }
   S.ui.mode = null; S.ui.sel = null; S.ui.card = null;
@@ -3923,7 +4195,7 @@ async function puzzleSubmit(g, a) {
 }
 function puzModalHTML(m) {
   const r = m.rv || {}, G = GRADE[r.grade] || ['', ''];
-  return `<div class="mbox">${mClose}<h3>${m.ok ? 'Solved' : 'Not quite'}</h3><div class="col" style="gap:8px;margin-top:8px"><div><span class="chipx ${G[1] === 'bad' ? 'bad' : G[1] === 'warn' ? 'hot' : ''}">${esc(G[0])}</span></div><div class="sm">You played: ${esc(r.mine ? r.mine.text : '')}</div>${r.best && r.grade !== 'best' ? `<div class="sm"><b>Best was:</b> ${esc(r.best.text)}</div>` : ''}${(r.grade === 'best' || r.grade === 'good' ? (r.bullets || []) : []).slice(0, 3).map(b => `<div class="xs mu">${esc(b)}</div>`).join('')}${m.first ? '<div class="xs" style="color:var(--ok,#5ee0a0)">First solve counted toward your Strategist title.</div>' : ''}
+  return `<div class="mbox">${mClose}<h3>${m.ok ? 'Solved' : 'Not quite'}</h3><div class="col" style="gap:8px;margin-top:8px"><div><span class="chipx ${G[1] === 'bad' ? 'bad' : G[1] === 'warn' ? 'hot' : ''}">${esc(G[0])}</span></div><div class="sm">You played: ${esc(r.mine ? r.mine.text : '')}</div>${r.best && !gBest(r.grade) ? `<div class="sm"><b>Best was:</b> ${esc(r.best.text)}</div>` : ''}${(r.bullets || []).slice(0, 4).map(b => `<div class="xs mu">${esc(b)}</div>`).join('')}${m.first ? '<div class="xs" style="color:var(--ok,#5ee0a0)">First solve counted toward your Strategist title.</div>' : ''}
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn pri" data-act="pupnext">Next puzzle</button><button class="btn" data-act="pupretry" data-id="${esc(m.id)}">Try again</button><button class="btn ghost" data-act="pupexit">Back to puzzles</button></div></div></div>`;
 }
 const puzBarHTML = g => S.local && S.local.puzzle ? `<div class="whybar"><span class="sm"><b>Puzzle.</b> Find the best move for <b style="color:${SEATCOL[g.actor]}">${esc(g.state.players[g.actor].name)}</b>. Your move is graded, not played.</span><button class="btn sm ghost" data-act="pupexit">Leave</button></div>` : '';
@@ -3938,11 +4210,11 @@ function puzzlesView() {
   return `<section style="margin-top:8px;max-width:760px"><div class="eyebrow">Practice</div><h2>Puzzles from your mistakes</h2>
   <p class="mu sm" style="margin-top:6px;max-width:64ch">Turn on Move coach in Settings and every move the coach calls a mistake or a slip is saved here as a puzzle. You can also save them from a match replay. Find a good move for the same position and it counts as solved. ${S.profile && S.profile.puzSolved ? 'Solved so far: ' + S.profile.puzSolved + '.' : ''}</p>
   <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" data-act="pupnext" ${open ? '' : 'disabled'}>Start with the next unsolved (${open})</button>${!PREF.v.mcoach ? '<button class="btn" data-act="pref" data-k="mcoach" data-v="true">Turn on Move coach</button>' : ''}${list.length ? '<button class="btn ghost" data-act="puzclear">Clear all</button>' : ''}</div>
-  <div class="panel col" style="margin-top:12px;gap:8px">${list.length ? `<div class="list">${list.map(x => `<div class="li"><div class="grow"><div class="t">${x.state.N} x ${x.state.N} &middot; ${esc(x.grade === 'mistake' ? 'Mistake' : 'Slip')} ${dn[x.id] ? '<span class="chipx">Solved</span>' : ''}</div><div class="xs mu">From ${esc(x.src || 'a match')}</div></div><button class="btn sm pri" data-act="puzplay" data-id="${esc(x.id)}">${dn[x.id] ? 'Again' : 'Play'}</button><button class="btn sm ghost" data-act="puzdel" data-id="${esc(x.id)}" aria-label="Remove puzzle">&times;</button></div>`).join('')}</div>` : '<p class="mu sm">No puzzles yet. Play a few matches with the coach on.</p>'}</div>
+  <div class="panel col" style="margin-top:12px;gap:8px">${list.length ? `<div class="list">${list.map(x => `<div class="li"><div class="grow"><div class="t">${x.state.N} x ${x.state.N} &middot; ${esc(x.grade === 'blunder' ? 'Blunder' : x.grade === 'mistake' ? 'Mistake' : 'Slip')} ${dn[x.id] ? '<span class="chipx">Solved</span>' : ''}</div><div class="xs mu">From ${esc(x.src || 'a match')}</div></div><button class="btn sm pri" data-act="puzplay" data-id="${esc(x.id)}">${dn[x.id] ? 'Again' : 'Play'}</button><button class="btn sm ghost" data-act="puzdel" data-id="${esc(x.id)}" aria-label="Remove puzzle">&times;</button></div>`).join('')}</div>` : '<p class="mu sm">No puzzles yet. Play a few matches with the coach on.</p>'}</div>
   <div class="row" style="margin-top:16px"><button class="btn ghost" data-act="nav" data-v="menu">Back</button></div></section>`;
 }
 /* save mistakes from a replay */
-const rpPuzBtn = () => { const rp = S.rp; if (!rp || rp.scan < rp.acts.length) return ''; const me = mySeatInReplay(); const n = rp.acts.map((_, k) => rpReview(k)).filter((r, k) => r && r.kind === 'turn' && r.seat === me && (r.grade === 'mistake' || r.grade === 'inaccurate')).length; return n ? `<div class="row" style="margin-top:10px"><button class="btn sm" data-act="rppuz">Save my ${n} mistake${n === 1 ? '' : 's'} as puzzles</button></div>` : ''; };
+const rpPuzBtn = () => { const rp = S.rp; if (!rp || rp.scan < rp.acts.length) return ''; const me = mySeatInReplay(); const n = rp.acts.map((_, k) => rpReview(k)).filter((r, k) => r && r.kind === 'turn' && r.seat === me && gSlip(r.grade)).length; return n ? `<div class="row" style="margin-top:10px"><button class="btn sm" data-act="rppuz">Save my ${n} mistake${n === 1 ? '' : 's'} as puzzles</button></div>` : ''; };
 const mySeatInReplay = () => { const st = S.rp.states[0], i = st.players.findIndex(p => p.id === S.uid); if (i >= 0) return i; const bots = S.rp.bots || {}; return st.players.findIndex((p, k) => !bots[k] && !p.bot); };
 EACT.rppuz = () => { const rp = S.rp, me = mySeatInReplay(); let n = 0; rp.acts.forEach((_, k) => { const r = rpReview(k); if (r && r.kind === 'turn' && r.seat === me && puzAdd(rp.states[k], me, r, 'a replay, ' + new Date().toLocaleDateString())) n++; }); toast(n ? n + ' puzzle' + (n === 1 ? '' : 's') + ' saved.' : 'Those were already saved.'); render(); };
 EXTRA_TITLES.push(['Strategist', 'Solve 10 puzzles from your own mistakes', p => (p.puzSolved || 0) >= 10, p => [p.puzSolved || 0, 10]]);
@@ -4253,7 +4525,7 @@ const ES = {
   'Host a table': 'Crear una mesa', 'Host a table or join with a code': 'Crea una mesa o únete con un código', 'Pass & play': 'Pasar y jugar', 'How it works': 'Cómo se juega', 'How to play': 'Cómo jugar', 'How RECOMPASSED works': 'Cómo funciona RECOMPASSED', 'Play online': 'Jugar en línea', 'Play vs computer': 'Jugar contra la computadora', 'Practice solo, no account needed': 'Practica solo, sin cuenta', 'Online multiplayer': 'Multijugador en línea', 'One device': 'Un dispositivo', 'Play now': 'Jugar ya', 'Take your time': 'Sin prisa',
   'Create table': 'Crear mesa', 'Start match': 'Empezar partida', 'New match': 'Partida nueva', 'Players': 'Jugadores', 'Board': 'Tablero', 'Length': 'Duración', 'Rounds': 'Rondas', 'Timer': 'Reloj', 'Visibility': 'Visibilidad', 'Spectators': 'Espectadores', 'Pace': 'Ritmo', 'Can watch': 'Pueden mirar', 'Players only': 'Solo jugadores', 'Code only': 'Solo con código', 'Listed in open tables': 'En la lista de mesas abiertas', 'Minerals Trader': 'Comerciante de minerales', 'Uses a turn': 'Gasta un turno', 'Free action': 'Acción gratis', 'Match length': 'Duración de la partida',
   'Or type your own rounds': 'O escribe tus rondas', 'Each round, every player gets one turn.': 'En cada ronda, cada jugador tiene un turno.', 'Computer': 'Computadora', 'Human': 'Persona', 'Beginner': 'Principiante', 'Normal': 'Normal',
-  'House rules': 'Reglas de la casa', 'Big pockets': 'Bolsillos grandes', 'Peace treaty': 'Tratado de paz', 'Chaos mode': 'Modo caos', 'Heart rush': 'Fiebre del Corazón', 'Scheduled events': 'Eventos programados', 'Ripening squares': 'Casillas que maduran', 'Match goals': 'Metas de la partida', 'Land upkeep': 'Mantenimiento de tierras', 'Bounty on the leader': 'Recompensa por el líder', 'Comeback bonus': 'Bono de remontada', 'Goals': 'Metas', 'Rules code': 'Código de reglas', 'Use code': 'Usar código', 'Copy code': 'Copiar código',
+  'House rules': 'Reglas de la casa', 'Starting draft': 'Selección inicial', 'Big pockets': 'Bolsillos grandes', 'Peace treaty': 'Tratado de paz', 'Chaos mode': 'Modo caos', 'Heart rush': 'Fiebre del Corazón', 'Scheduled events': 'Eventos programados', 'Ripening squares': 'Casillas que maduran', 'Match goals': 'Metas de la partida', 'Land upkeep': 'Mantenimiento de tierras', 'Bounty on the leader': 'Recompensa por el líder', 'Comeback bonus': 'Bono de remontada', 'Goals': 'Metas', 'Rules code': 'Código de reglas', 'Use code': 'Usar código', 'Copy code': 'Copiar código',
   'Everyone starts with double the cards.': 'Todos empiezan con el doble de cartas.', 'No invasions or Army Gambits during the first 3 rounds.': 'Sin invasiones ni Army Gambit en las 3 primeras rondas.', 'A random event shakes things up at the start of every round.': 'Un evento al azar sacude la partida al inicio de cada ronda.', 'The Heart holds double the loot.': 'El Corazón guarda el doble de botín.',
   'My profile': 'Mi perfil', 'My stats': 'Mis estadísticas', 'Edit profile': 'Editar perfil', 'View profile': 'Ver perfil', 'Your record': 'Tu historial', 'Recent matches': 'Partidas recientes', 'Achievements': 'Logros', 'Wins': 'Victorias', 'Losses': 'Derrotas', 'Games': 'Partidas', 'Win rate': 'Porcentaje de victorias', 'Elo': 'Elo', 'Rank': 'Rango', 'Best pile': 'Mejor montón',
   'Friends': 'Amigos', 'Your people': 'Tu gente', 'Add a friend': 'Añadir un amigo', 'Replays': 'Repeticiones', 'Watch finished matches back, with move grades': 'Revive partidas con nota para cada jugada', 'Open a replay by table code': 'Abrir una repetición con el código de mesa', 'On this device': 'En este dispositivo', 'Your online matches': 'Tus partidas en línea', 'Watch it back': 'Míralo de nuevo',
@@ -4264,7 +4536,7 @@ const ES = {
   'My computers': 'Mis computadoras', 'Build your own opponent': 'Crea tu propio rival', 'New computer': 'Computadora nueva', 'Save computer': 'Guardar computadora', 'Saved computers': 'Computadoras guardadas', 'Opponents': 'Rivales', 'Name': 'Nombre', 'Colour': 'Color', 'Look': 'Aspecto', 'Skill': 'Habilidad', 'Aggression': 'Agresividad', 'Land hunger': 'Hambre de tierra', 'Card hoarding': 'Acumular cartas', 'Never slips': 'Nunca falla', 'Peaceful': 'Pacífico', 'Invades at once': 'Invade al instante', 'Ignores land': 'Ignora la tierra', 'Claims everything': 'Lo reclama todo', 'Plays cards fast': 'Juega cartas rápido', 'Builds a big hand': 'Junta una mano grande', 'Play it': 'Jugar',
   'Play a ghost': 'Jugar contra un fantasma', 'Share this replay (get a code)': 'Compartir esta repetición (obtener código)', 'Who will win?': '¿Quién ganará?',
   'Take-your-time matches': 'Partidas sin prisa', 'Your turn': 'Tu turno', 'Open tables': 'Mesas abiertas', 'Join with a code': 'Unirse con un código', 'Table code': 'Código de mesa', 'Copy invite link': 'Copiar enlace de invitación', 'Close table': 'Cerrar mesa', 'Leave': 'Salir', 'Waiting for the host to start.': 'Esperando a que el anfitrión empiece.', 'Host': 'Anfitrión', 'Start watching': 'Empezar a mirar', 'Watch computers': 'Ver computadoras', 'Computers play each other, you watch': 'Las computadoras juegan entre sí, tú miras',
-  'Sound effects': 'Efectos de sonido', 'Background music': 'Música de fondo', 'Music volume': 'Volumen de la música', 'Animations': 'Animaciones', 'Text size': 'Tamaño del texto', 'Hints': 'Pistas', 'Move coach': 'Entrenador de jugadas', 'Language': 'Idioma', 'Off': 'No', 'On': 'Sí', 'Show': 'Mostrar', 'Hide': 'Ocultar', 'Color-blind safe': 'Apto para daltonismo', 'Settings are saved on this device only.': 'Los ajustes se guardan solo en este dispositivo.', 'Play a test sound': 'Probar un sonido',
+  'Sound effects': 'Efectos de sonido', 'Background music': 'Música de fondo', 'Music volume': 'Volumen de la música', 'Animations': 'Animaciones', 'Text size': 'Tamaño del texto', 'Hints': 'Pistas', 'Move coach': 'Entrenador de jugadas', 'Square names': 'Nombres de casillas', 'Language': 'Idioma', 'Off': 'No', 'On': 'Sí', 'Show': 'Mostrar', 'Hide': 'Ocultar', 'Color-blind safe': 'Apto para daltonismo', 'Settings are saved on this device only.': 'Los ajustes se guardan solo en este dispositivo.', 'Play a test sound': 'Probar un sonido',
   'Forfeit': 'Rendirse', 'Results': 'Resultados', 'End match': 'Terminar partida', 'Leave table': 'Salir de la mesa', 'Pass': 'Pasar', 'Confirm': 'Confirmar', 'Pick for me': 'Elegir por mí', 'Trade': 'Intercambiar', 'Rematch': 'Revancha', 'Spectating': 'Mirando', 'You': 'Tú', 'Chat': 'Chat', 'Message the club': 'Escribe al club',
   'Minerals': 'Minerales', 'Attack': 'Ataque', 'Defense': 'Defensa', 'Abilities': 'Habilidades', 'Sources': 'Fuentes', 'The Heart': 'El Corazón', 'The board': 'El tablero', 'Rarity': 'Rareza', 'Goal': 'Objetivo', 'Heart': 'Corazón',
   'Hide bad words in chat': 'Ocultar palabras ofensivas en el chat', 'Show friends when I am online': 'Mostrar a mis amigos cuando estoy en línea', 'Player colors': 'Colores de jugadores', 'A guided practice match, about 5 minutes': 'Una partida guiada de práctica, unos 5 minutos', '2 to 4 players on one device': '2 a 4 jugadores en un dispositivo', 'Player numbers on squares': 'Números de jugador en las casillas', 'Turn on Move coach': 'Activar el entrenador de jugadas',
@@ -4427,12 +4699,14 @@ const cardHTML = (id, n, o = {}) => {
 };
 
 function cellLabel(s, i) {
-  const c = s.cells[i], N = s.N, r = Math.floor(i / N) + 1, col = i % N + 1, who = c.o >= 0 ? 'held by ' + s.players[c.o].name : 'unclaimed';
-  if (c.ht) return 'The Heart, ' + who + ', holds ' + RECO.lootText(s.heartLoot);
-  if (c.hm !== undefined) return `Square ${r}, ${col}, home of ${s.players[c.hm].name}`;
+  const c = s.cells[i], N = s.N, nmz = RECO.cellName(N, i), who = c.o >= 0 ? 'held by ' + s.players[c.o].name : 'unclaimed';
+  if (c.ht) return 'The Heart, ' + RECO.heartName(N) + ', ' + who + ', holds ' + RECO.lootText(s.heartLoot);
+  if (c.hm !== undefined) return `Square ${nmz}, home of ${s.players[c.hm].name}`;
   const l = c.l && Object.keys(c.l).length ? ', holds ' + RECO.lootText(c.l) : '';
-  return `Square ${r}, ${col}, ${who}${l}`;
+  return `Square ${nmz}, ${who}${l}`;
 }
+/* tiny file letters along the bottom row and rank numbers down the left column, as on a chess board */
+const coordTag = (N, r, col) => PREF.v.coords === false ? '' : (col === 0 ? `<i class="co rk" aria-hidden="true">${N - r}</i>` : '') + (r === N - 1 ? `<i class="co fl" aria-hidden="true">${String.fromCharCode(65 + col)}</i>` : '');
 function boardHTML(g) {
   const s = g.state, N = s.N, ui = S.ui; let hl = new Set(), kind = 'hl';
   if (g.canAct) {
@@ -4450,7 +4724,7 @@ function boardHTML(g) {
       h += `<button class="heart ${c.o >= 0 ? 'own' : ''} ${hc.some(x => hl.has(x)) ? kind : ''}" style="grid-area:${r + 1}/${col + 1}/span 2/span 2;${c.o >= 0 ? '--oc:' + SEATCOL[c.o] : ''}" data-act="cell" data-i="${i}" aria-label="${esc(cellLabel(s, i))}">${icon('enlightener', 'hbg')}${dots(s.heartLoot)}${c.o >= 0 ? `<span class="on" aria-hidden="true">${c.o + 1}</span>` : ''}</button>`;
       continue;
     }
-    h += `<button class="cell ${c.o >= 0 ? 'own' : ''} ${hl.has(i) ? kind : ''} ${ui.sel === i ? 'sel' : ''}" ${c.o >= 0 ? `style="--oc:${SEATCOL[c.o]}"` : ''} data-act="cell" data-i="${i}" aria-pressed="${ui.sel === i}" aria-label="${esc(cellLabel(s, i))}">${c.hm !== undefined ? `${icon('compass', 'home')}` : dots(c.l)}${c.o >= 0 ? `<span class="on" aria-hidden="true">${c.o + 1}</span>` : ''}</button>`;
+    h += `<button class="cell ${c.o >= 0 ? 'own' : ''} ${hl.has(i) ? kind : ''} ${ui.sel === i ? 'sel' : ''}" ${c.o >= 0 ? `style="--oc:${SEATCOL[c.o]}"` : ''} data-act="cell" data-i="${i}" aria-pressed="${ui.sel === i}" aria-label="${esc(cellLabel(s, i))}" title="${RECO.cellName(N, i)}">${coordTag(N, r, col)}${c.hm !== undefined ? `${icon('compass', 'home')}` : dots(c.l)}${c.o >= 0 ? `<span class="on" aria-hidden="true">${c.o + 1}</span>` : ''}</button>`;
   }
   return `<div class="board" style="--n:${N}" role="group" aria-label="Game board">${h}</div>`;
 }
@@ -4458,7 +4732,7 @@ function detailHTML(g) {
   const s = g.state, i = S.ui.sel;
   if (i == null) return `<div class="detail mu sm">${s.pending && s.pending.kind === 'pick' && g.canAct ? 'Choose one of the highlighted squares to take.' : 'Select a square to see what it holds.' + (g.canAct && !s.pending && !S.ui.mode ? ' Teal outlines are free to claim.' : '')}</div>`;
   const c = s.cells[i], r = Math.floor(i / s.N), col = i % s.N, loot = c.ht ? s.heartLoot : c.l;
-  const title = c.ht ? 'The Heart' : c.hm !== undefined ? esc(s.players[c.hm].name) + "'s home" : `Square ${r + 1}, ${col + 1}`;
+  const title = c.ht ? 'The Heart (' + RECO.heartName(s.N) + ')' : c.hm !== undefined ? esc(s.players[c.hm].name) + "'s home" : `Square ${RECO.cellName(s.N, i)}`;
   const btn = g.canAct && !s.pending && !S.ui.mode && RECO.claimable(s, g.actor).includes(i) ? `<button class="btn pri" data-act="claim" data-i="${i}">Claim ${c.ht ? 'the Heart' : 'this square'}</button>` : '';
   return `<div class="detail"><div><b>${title}</b><div class="xs mu">${c.o >= 0 ? 'Held by ' + esc(s.players[c.o].name) : 'Unclaimed'}</div></div><div class="lootrow">${c.hm !== undefined ? '<span class="mu xs">Home squares hold nothing and cannot be taken.</span>' : lootChips(loot)}</div><span class="sp"></span>${btn}</div>`;
 }
@@ -4502,12 +4776,12 @@ function gameView() {
   const g = ctx(); if (!g) return loading('Loading the match…');
   const s = g.state, actorP = s.players[g.actor], fin = s.phase === 'finished';
   const stalled = !g.local && !fin && !g.canAct && Date.now() - s.t > RECO.stallMs(s);
-  const banner = fin ? '<span class="turnb">Match over</span>' : g.canAct ? `<span class="turnb me">${s.pending ? 'Your move' : 'Your turn'}</span>` : `<span class="turnb" style="color:${SEATCOL[g.actor]}">${esc(actorP.name)}${s.pending ? ' must respond' : "'s turn"}</span>`;
+  const banner = fin ? '<span class="turnb">Match over</span>' : g.canAct ? `<span class="turnb me">${s.pending ? (s.pending.kind === 'draft' ? 'Pick a card' : 'Your move') : 'Your turn'}</span>` : `<span class="turnb" style="color:${SEATCOL[g.actor]}">${esc(actorP.name)}${s.pending ? (s.pending.kind === 'draft' ? ' is drafting' : ' must respond') : "'s turn"}</span>`;
   const spec = g.seat < 0 && !g.local && !fin;
   return `<section style="margin-top:8px"><div class="ghead">${banner}${specChips()}${s.settings.mode === 'time' ? `<span class="chipx clock ${fin ? '' : s.endsAt - Date.now() < 60000 ? 'low' : ''}" id="clock" title="Time left">${fin ? 'Time up' : fmtClock(s.endsAt - Date.now())}</span><span class="chipx">Round ${s.turn.round}</span>` : `<span class="chipx">Round ${Math.min(s.turn.round, s.settings.rounds)} of ${s.settings.rounds}</span>`}<span class="chipx">${s.settings.size}x${s.settings.size}</span><span class="chipx">Trader ${s.settings.traderTurn ? 'uses a turn' : 'is free'}</span>${s.settings.teams ? '<span class="chipx hot">2v2 teams</span>' : ''}${rulesChips(s.settings)}${spec ? '<span class="chipx hot">Spectating</span>' : ''}<span class="sp"></span>
     ${stalled ? '<button class="btn sm warn" data-act="force">Move on from stalled player</button>' : ''}${devOK(g) ? '<button class="btn sm" data-act="devpanel" style="border-color:var(--brass);color:var(--brass)">Dev</button>' : ''}${fin ? '<button class="btn sm" data-act="showresults">Results</button>' : ''}${!fin && ((g.local && meSeat(g) >= 0) || (g.seat >= 0 && !s.players[g.seat].out && S.canWrite !== false)) ? '<button class="btn sm warn" data-act="askforfeit">Forfeit</button>' : ''}<button class="btn sm ghost" data-act="${g.local ? 'endlocal' : 'leave'}">${g.local ? 'End match' : 'Leave table'}</button></div>
   ${watchBarHTML(g)}${ruleBarHTML(g.state)}${predBarHTML(g)}${puzBarHTML(g)}${whyBarHTML(g)}${mcBarHTML(g)}${coachHTML()}
-  <div class="gmain"><div>${paintBannerHTML(g)}${hintBoxHTML(g)}${boardHTML(g)}${detailHTML(g)}
+  <div class="gmain"><div>${paintBannerHTML(g)}${lootBannerHTML()}${hintBoxHTML(g)}${boardHTML(g)}${detailHTML(g)}
     ${g.canAct && !s.pending ? `<div class="actions" style="margin-top:10px">${S.ui.mode ? '<button class="btn warn" data-act="cancelmode">Cancel invasion</button>' : `<button class="btn" data-act="opentrader">Minerals Trader</button><button class="btn" data-act="pass">Pass turn</button>${hintOK(g) ? '<button class="btn" data-act="hint">Hint</button>' : ''}`}</div>` : ''}
     ${S.ui.mode && g.canAct ? '<p class="note" style="margin-top:10px">Pick a red-outlined enemy square that touches your land.</p>' : ''}</div>
   <aside class="side"><div class="panel"><h3 style="margin-bottom:10px">Players</h3><div class="col" style="gap:8px">${playersHTML(g)}</div>${emoteBarHTML(g)}</div>${devHandsHTML(g)}
@@ -4528,7 +4802,7 @@ function activeModal() {
   const s = g.state;
   if (g.local && !g.solo && !g.botTurn && s.phase === 'playing' && S.ui.ack !== g.actor) return { type: 'handoff' };
   if (g.seat >= 0 && s.reveal && s.reveal.n > S.ui.revSeen && s.reveal.by === g.seat && s.phase !== undefined) return { type: 'reveal', by: s.reveal.by, of: s.reveal.of, auto: true };
-  if (g.canAct && s.pending) { if (s.pending.kind === 'react') return { type: 'react' }; if (s.pending.kind === 'give') return { type: 'give' }; }
+  if (g.canAct && s.pending) { if (s.pending.kind === 'draft') return { type: 'draft' }; if (s.pending.kind === 'react') return { type: 'react' }; if (s.pending.kind === 'give') return { type: 'give' }; }
   return null;
 }
 function modalHTML(m) {
@@ -4579,6 +4853,7 @@ function modalHTML(m) {
       <div class="col" style="gap:8px"><span class="eyebrow mu">Player numbers on squares</span>${seg('pref', 'nums', [[false, 'Off'], [true, 'On']], PREF.v.nums)}<span class="xs mu">Shows 1, 2, 3 or 4 on every claimed square. Always on with color-blind safe colors.</span></div>
       <div class="col" style="gap:8px"><span class="eyebrow mu">Animations</span>${seg('pref', 'motion', [['auto', 'Follow device'], ['reduce', 'Reduced'], ['full', 'Full']], PREF.v.motion)}</div>
       <div class="col" style="gap:8px"><span class="eyebrow mu">Language</span>${seg('pref', 'lang', [['en', 'English'], ['es', 'Español']], PREF.v.lang === 'es' ? 'es' : 'en')}<span class="xs mu">${PREF.v.lang === 'es' ? 'La traducción es parcial: los menús y botones principales están en español; las cartas y las reglas largas siguen en inglés.' : 'Spanish is partial: menus and the main buttons are translated, card text and long rules are not.'}</span></div>
+      <div class="col" style="gap:8px"><span class="eyebrow mu">Square names</span>${seg('pref', 'coords', [[true, 'On'], [false, 'Off']], PREF.v.coords !== false)}<span class="xs mu">Shows chess-style names on the board: letters along the bottom, numbers down the left, so A1 is the bottom-left square.</span></div>
       <div class="col" style="gap:8px"><span class="eyebrow mu">Move coach</span>${seg('pref', 'mcoach', [[false, 'Off'], [true, 'On']], !!PREF.v.mcoach)}<span class="xs mu">Grades each move right after you make it, and saves your mistakes as puzzles.</span></div>
       <div class="col" style="gap:8px"><span class="eyebrow mu">Hints</span>${seg('pref', 'hints', [[true, 'On'], [false, 'Off']], PREF.v.hints)}</div>
       <div class="col" style="gap:8px"><span class="eyebrow mu">Quick reactions from other players</span>${seg('pref', 'emotes', [[true, 'Show'], [false, 'Hide']], PREF.v.emotes !== false)}</div>
@@ -4598,6 +4873,9 @@ function modalHTML(m) {
       ${d.tanked ? `<button class="btn" data-act="respond" data-c="tank"><span style="color:var(--cat-defense)">${icon('tanked', 'mi')}</span> Block it with Tanked</button>` : ''}
       ${d.backsplash ? `<button class="btn" data-act="respond" data-c="reflect"><span style="color:var(--aura)">${icon('backsplash', 'mi')}</span> Send it back with Backsplash</button>` : ''}
       <button class="btn ghost" data-act="respond" data-c="allow">Take it</button></div></div>`; }
+    case 'draft': {
+      const p = s.pending;
+      return `<div class="mbox wide"><h3>Starting draft</h3><p class="mu sm" style="margin-bottom:10px">Pick 1 of these 3 cards to add to your hand before the match begins.</p><div class="cards">${p.options.map(k => cardHTML(k, 1, { act: 'draftpick' })).join('')}</div></div>`; }
     case 'give': {
       const p = s.pending, d = s.players[g.seat].deck, ids = Object.keys(d).sort(sortCards);
       return `<div class="mbox wide"><h3>Hand over a card</h3><p class="mu sm" style="margin-bottom:10px">Fake Out. Choose one card to give to <b style="color:${SEATCOL[p.to]}">${esc(s.players[p.to].name)}</b>.</p><div class="cards">${ids.map(k => cardHTML(k, d[k], { mini: true, act: 'give' })).join('')}</div></div>`; }
@@ -4661,7 +4939,7 @@ function viewHTML() {
     case 'lobby': return lobbyView(); case 'game': return gameView(); default: return homeView();
   }
 }
-const logSound = m => /invades|sends the invasion back|surround/i.test(m) ? 'capture' : /Backsplash/.test(m) ? 'reflect' : /Tanked/.test(m) ? 'defend' : /the Heart and collects/.test(m) ? 'rare' : /claims|takes a square|collects/.test(m) ? 'claim' : /forges/.test(m) ? 'forge' : /Mineattack|plays .* and draws|gain|takes \d+ random|Trader/.test(m) ? 'loot' : /plays Skip|Double Take|Fake Out|reveals/.test(m) ? 'card' : /passes|loses this turn/.test(m) ? 'pass' : '';
+const logSound = m => /invades|sends the invasion back|surround/i.test(m) ? 'capture' : /Backsplash/.test(m) ? 'reflect' : /Tanked/.test(m) ? 'defend' : /the Heart[^.]* and collects/.test(m) ? 'rare' : /claims|takes a square|collects/.test(m) ? 'claim' : /forges/.test(m) ? 'forge' : /Mineattack|plays .* and draws|gain|takes \d+ random|Trader/.test(m) ? 'loot' : /plays Skip|Double Take|Fake Out|reveals/.test(m) ? 'card' : /passes|loses this turn/.test(m) ? 'pass' : '';
 function noteTurn() {
   const g = ctx(); if (!g || S.view !== 'game') { S.ui.wasMine = false; return; }
   const mine = g.canAct && !g.state.pending && (!g.local || g.solo);
@@ -4693,7 +4971,7 @@ function render() {
   } finally { rendering = false; }
   if (again) { again = false; render(); return; }
   if (S.view === 'replay') rpDecorate();
-  rpSaveLocal(); rpFinishOnline(); friendsSync(); chatScroll(); cupAutoStart(); cupReport(); cosCheck(); bdgWarm(); dailyFinish(); questAnnounce(); seasonCheck(); slowStart(); predSync(); predFinish(); clubSync();
+  rpSaveLocal(); rpFinishOnline(); friendsSync(); chatScroll(); cupAutoStart(); cupReport(); cosCheck(); bdgWarm(); dailyFinish(); questAnnounce(); seasonCheck(); slowStart(); devTrack(); predSync(); predFinish(); clubSync();
   noteLog(); noteDie(); noteTurn(); noteEmote(); noteBoardFx(); applyHint(); if (tutTick()) { render(); return; } scheduleBot(); syncHash(); checkInvite();
 }
 async function openProfile(uid) {
@@ -4832,6 +5110,15 @@ function act(el) {
     case 'devend': devRun({ type: 'end' }).then(ok => { if (ok) S.modal = null, render(); }); break;
     case 'devturn': devRun({ type: 'turn', seat: +D.i }).then(ok => { if (ok) { S.modal = null; S.ui.ack = -1; render(); } }); break;
     case 'devpaint': S.ui.devPaint = +D.i; S.modal = null; render(); break;
+    case 'devundo': devUndo(); break;
+    case 'devevent': devRun({ type: 'event', id: D.id }).then(ok => { if (ok) { S.modal = null; render(); } }); break;
+    case 'devbonus': devRun({ type: 'bonus', seat: +D.i, n: +D.n }, true).then(() => render()); break;
+    case 'devskipn': devRun({ type: 'skipn', seat: +D.i, n: 1 }, true).then(() => render()); break;
+    case 'devkick': devRun({ type: 'kick', seat: +D.i }).then(ok => { if (ok) { S.modal = null; render(); } }); break;
+    case 'devrule': { const g0 = ctx(), cur = (g0.state.settings.rules || []).slice(), k = D.id, nx = cur.includes(k) ? cur.filter(x => x !== k) : cur.concat([k]); devRun({ type: 'rules', rules: nx }, true).then(() => render()); break; }
+    case 'devlootmode': S.ui.devLoot = D.k; S.ui.devPaint = null; S.modal = null; render(); break;
+    case 'devlootstop': S.ui.devLoot = null; render(); break;
+    case 'devheartloot': devRun({ type: 'loot', heart: true, loot: { gold: 4, platinum: 2, diamond: 2, ember: 1 } }).then(() => render()); break;
     case 'devpaintstop': S.ui.devPaint = null; render(); break;
     case 'devdie': devRun({ type: 'die', n: +D.n }, true).then(() => { const m = S.modal; if (m) render(); }); break;
     case 'devtime': devRun({ type: 'time', ms: +D.ms }, true); break;
@@ -4866,6 +5153,7 @@ function act(el) {
     case 'pickcard': S.ui.card = S.ui.card === D.id ? null : D.id; render(); break;
     case 'cell': {
       if (!g) return; const i = +D.i;
+      if (S.dev && S.ui.devLoot) { devRun({ type: 'loot', idx: i, loot: DEV_LOOT[S.ui.devLoot] }, true); return; }
       if (S.dev && S.ui.devPaint !== undefined && S.ui.devPaint !== null) { devRun({ type: 'owner', idx: i, owner: S.ui.devPaint }, true); return; }
       if (g.canAct && g.state.pending && g.state.pending.kind === 'pick') { if (g.state.pending.options.includes(i) || g.state.pending.options.some(o => g.state.cells[o].ht && g.state.cells[i].ht)) doAct({ type: 'pick', idx: g.state.pending.options.includes(i) ? i : g.state.pending.options.find(o => g.state.cells[o].ht) }); else toast('Choose a highlighted square.', 'bad'); return; }
       if (g.canAct && !g.state.pending && S.ui.mode && S.ui.mode.type === 'invade') {
@@ -4912,6 +5200,7 @@ function act(el) {
     }
     case 'respond': doAct({ type: 'respond', choice: D.c }); break;
     case 'give': doAct({ type: 'give', card: D.id }); break;
+    case 'draftpick': doAct({ type: 'draft', card: D.id }); break;
   }
 }
 setInterval(() => { if (S.view === 'game' && !S.local && S.gameDoc && S.gameDoc.state && S.gameDoc.state.phase === 'playing' && !S.modal) render(); }, 20000);
